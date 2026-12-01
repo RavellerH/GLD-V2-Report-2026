@@ -85,55 +85,51 @@ def block(ax, x, y, w, h, t, sub=None, fc="white", ec=INK, fs=9, lw=1.2):
 # ---------------------------------------------------------------- S-1 diagram satu garis
 def s1():
     fig, ax = new(12, 6.6); ax.set_xlim(0, 24); ax.set_ylim(0, 13)
-    ax.add_patch(Rectangle((0.3, 1.2), 7.2, 10.8, fc="#F3F6FB", ec=GRY, lw=0.8, ls="--"))
+    ax.add_patch(Rectangle((0.3, 1.2), 5.6, 10.8, fc="#F3F6FB", ec=GRY, lw=0.8, ls="--"))
     ax.text(0.5, 11.75, "PANEL RU VI (safe area)", fontsize=9, fontweight="bold", color="#4A5568")
-    ax.add_patch(Rectangle((9.0, 1.2), 14.7, 10.8, fc="#FFF8EE", ec=GRY, lw=0.8, ls="--"))
-    ax.text(9.2, 11.75, "LAPANGAN — lantai dasar WHB", fontsize=9, fontweight="bold", color="#4A5568")
-    block(ax, 0.8, 9.6, 2.6, 1.4, "220 VAC", "sumber panel/UPS", fc="#EEF3FC")
-    block(ax, 1.4, 6.6, 3.0, 1.6, "PSU 24 VDC", "HDR-60-24 · 2,5 A", fc="#FFF1E0")
-    block(ax, 1.4, 3.0, 3.0, 1.6, "PSU 5 VDC", "HDR-15-5 · 2,4 A", fc="#F1EBFF")
-    ax.plot([1.0, 1.0], [9.6, 3.8], color=INK, lw=1.2)
-    ax.plot([1.0, 1.4], [7.4, 7.4], color=INK, lw=1.2); ax.plot([1.0, 1.4], [3.8, 3.8], color=INK, lw=1.2)
-    ax.text(0.75, 6.0, "L/N 220 VAC", rotation=90, fontsize=7, va="center")
-    for lab, y, c in (("F1 · 24 VDC", 7.4, ORG), ("F2 · 5 VDC", 3.8, PUR)):
-        ax.plot([4.4, 4.8], [y, y], color=INK, lw=1.1)
-        ax.add_patch(Rectangle((4.8, y - 0.2), 0.9, 0.4, fc="white", ec=INK, lw=1)); ax.plot([4.8, 5.7], [y, y], color=INK, lw=0.8)
-        ax.text(5.25, y + 0.38, lab, ha="center", fontsize=7.4)
-    ax.text(5.25, 2.3, "Fuse terminal + LED (D.3)\n1 per keluaran PSU", ha="center", fontsize=7.2, color="#444444")
-    ax.plot([5.7, 6.9, 6.9], [7.4, 7.4, 7.25], color=ORG, lw=1.6)
-    ax.plot([5.7, 6.9, 6.9], [3.8, 3.8, 7.25], color=PUR, lw=1.6)
-    ax.plot([6.9, 7.6], [7.25, 7.25], color=INK, lw=3.4)
-    ax.add_patch(Rectangle((7.6, 6.7), 0.35, 1.1, fc="#CCCCCC", ec=INK, lw=0.8)); ax.text(7.78, 6.4, "B.3", fontsize=7, ha="center")
-    ax.plot([7.95, 10.4], [7.25, 7.25], color=INK, lw=3.4)
-    ax.text(9.2, 9.6, "1 kabel NYFGbY 4×1,5 mm²\npanel → JB ± 30 m\n(+24/−24/+5/−5 VDC)", fontsize=7.6, ha="center")
-    ax.plot([9.2, 9.2], [9.1, 7.6], color=GRY, lw=0.6)
-    # JB
-    ax.add_patch(FancyBboxPatch((10.6, 5.6), 3.6, 3.4, boxstyle="round,pad=0.02,rounding_size=0.1", fc="#E9ECF1", ec=INK, lw=1.6))
-    ax.text(12.4, 8.65, "JB Ex d (A.1)", ha="center", fontsize=9, fontweight="bold")
-    ax.text(12.4, 8.25, "Helon HLBH31 · 4 entry", ha="center", fontsize=7.4)
-    for i, t in enumerate(["24V+", "24V−", "5V+", "5V−", "PE"]):
-        ax.add_patch(Rectangle((10.95 + i * 0.6, 6.6), 0.5, 1.1, fc="white", ec=INK, lw=0.7))
-        ax.text(11.2 + i * 0.6, 6.15, t, ha="center", fontsize=6.4)
-    for y in (7.25,):
-        ax.add_patch(Rectangle((10.4, y - 0.13), 0.2, 0.26, fc="#B08D57", ec=INK, lw=0.6))
-    ax.text(10.5, 5.35, "gland Ex d (B.1)", fontsize=7, ha="center")
-    outs = [("GLD-01", 10.5, "± 16 m", ORG, "24 VDC ± 10 %"), ("GLD-02", 7.4, "± 16 m", ORG, "24 VDC ± 10 %"),
-            ("CH-01", 3.6, "± 14 m", PUR, "5 VDC ± 5 %")]
-    for name, y, L, c, v in outs:
-        ax.add_patch(Rectangle((14.2, y - 0.13 if False else 0, ), 0, 0))
-        ax.add_patch(Rectangle((14.2, 7.25 - (outs.index((name, y, L, c, v))) * 0.5 - 0.13), 0.2, 0.26, fc="#B08D57", ec=INK, lw=0.6))
-        y0 = 7.25 - outs.index((name, y, L, c, v)) * 0.5
-        ax.plot([14.4, 16.2, 16.2, 18.6], [y0, y0, y, y], color=c, lw=2.4)
-        ax.text(17.3, y + 0.25, f"armoured {L}", ha="center", fontsize=7.4)
+    ax.add_patch(Rectangle((6.6, 1.2), 17.1, 10.8, fc="#FFF8EE", ec=GRY, lw=0.8, ls="--"))
+    ax.text(6.8, 11.75, "LAPANGAN — lantai dasar WHB", fontsize=9, fontweight="bold", color="#4A5568")
+    block(ax, 0.8, 9.2, 4.4, 1.5, "220 VAC", "sumber panel/UPS RU VI", fc="#EEF3FC")
+    block(ax, 0.8, 6.4, 4.4, 1.7, "MCB + RCD 30 mA*", "feeder cadangan (lingkup RU VI)", fc="#EEF3FC")
+    ax.plot([3.0, 3.0], [9.2, 8.1], color=INK, lw=1.4)
+    ax.plot([3.0, 3.0, 5.2], [6.4, 5.4, 5.4], color=INK, lw=3.4)
+    ax.add_patch(Rectangle((5.2, 4.85), 0.35, 1.1, fc="#CCCCCC", ec=INK, lw=0.8)); ax.text(5.38, 4.45, "B.3", fontsize=7, ha="center")
+    ax.plot([5.55, 9.3], [5.4, 5.4], color=INK, lw=3.4)
+    ax.text(7.4, 6.0, "1 kabel NYFGbY 4×1,5 mm²\npanel → box ± 30 m\n(L / N / PE / cadangan)", fontsize=7.4, ha="center", va="bottom")
+    ax.text(3.0, 2.0, "*RCD disarankan;\nMCB di-LOTO saat box\nEx d dibuka", ha="center", fontsize=7, color="#444444")
+    # box Ex d berisi PSU
+    ax.add_patch(FancyBboxPatch((9.5, 2.0), 5.6, 8.9, boxstyle="round,pad=0.02,rounding_size=0.15", fc="#E9ECF1", ec=INK, lw=1.8))
+    ax.text(12.3, 10.45, "Box Ex d berisi PSU — JB-01 (A.1)", ha="center", fontsize=8.8, fontweight="bold")
+    ax.text(12.3, 10.0, "rakitan bersertifikat · LGU · 4 entry M20", ha="center", fontsize=6.8)
+    ax.add_patch(Rectangle((9.3, 5.27), 0.2, 0.26, fc="#B08D57", ec=INK, lw=0.6))
+    ax.text(9.05, 4.75, "E1", fontsize=7, ha="center", fontweight="bold")
+    block(ax, 10.0, 7.4, 2.4, 1.6, "PSU 24 VDC", "HDR-60-24", fc="#FFF1E0", fs=8)
+    block(ax, 10.0, 3.0, 2.4, 1.6, "PSU 5 VDC", "HDR-15-5", fc="#F1EBFF", fs=8)
+    ax.plot([9.5, 9.75, 9.75, 10.0], [5.4, 5.4, 8.2, 8.2], color=INK, lw=1.1)
+    ax.plot([9.75, 9.75, 10.0], [5.4, 3.8, 3.8], color=INK, lw=1.1)
+    for lab, y in (("F1 · 24 V", 8.2), ("F2 · 5 V", 3.8)):
+        ax.plot([12.4, 12.7], [y, y], color=INK, lw=1.1)
+        ax.add_patch(Rectangle((12.7, y - 0.2), 0.8, 0.4, fc="white", ec=INK, lw=1)); ax.plot([12.7, 13.5], [y, y], color=INK, lw=0.8)
+        ax.text(13.1, y + 0.38, lab, ha="center", fontsize=7)
+    ax.add_patch(Rectangle((14.0, 3.0), 0.6, 6.0, fc="white", ec=INK, lw=0.8))
+    ax.text(14.3, 6.0, "terminal block", rotation=90, ha="center", va="center", fontsize=6.6)
+    ax.plot([13.5, 14.0], [8.2, 8.2], color=ORG, lw=1.6); ax.plot([13.5, 14.0], [3.8, 3.8], color=PUR, lw=1.6)
+    outs = [("GLD-01", 10.0, "± 16 m", ORG, "24 VDC ± 10 %", 7.6), ("GLD-02", 6.9, "± 16 m", ORG, "24 VDC ± 10 %", 6.9),
+            ("CH-01", 3.4, "± 14 m", PUR, "5 VDC ± 5 %", 4.2)]
+    for i, (name, y, L, c, v, y0) in enumerate(outs):
+        ax.add_patch(Rectangle((15.1, y0 - 0.13), 0.2, 0.26, fc="#B08D57", ec=INK, lw=0.6))
+        ax.text(15.55, y0 + 0.25, "E%d" % (i + 2), fontsize=7, fontweight="bold")
+        ax.plot([14.6, 15.1], [y0, y0], color=c, lw=1.4)
+        ax.plot([15.3, 16.6, 16.6, 18.6], [y0, y0, y, y], color=c, lw=2.4)
+        ax.text(17.6, y + 0.25, f"armoured {L}", ha="center", fontsize=7.4)
         ax.add_patch(Rectangle((18.6, y - 0.13), 0.2, 0.26, fc="#B08D57", ec=INK, lw=0.6))
         block(ax, 18.8, y - 0.8, 3.6, 1.6, name, v, fc="#FFF1E0" if c == ORG else "#F1EBFF")
         earth(ax, 22.9, y - 0.2, 0.35) if name != "CH-01" else None
-    ax.text(23.25, 8.9, "PE/\nground", fontsize=6.8, color=GRN, ha="center")
-    earth(ax, 12.4, 5.6, 0.4); ax.text(12.9, 4.9, "grounding JB (F.3)", fontsize=7, color=GRN)
-    ax.text(16.6, 1.6, "Catatan: GLD tanpa baterai (terminal BAT kosong). CH-02 mandiri panel surya, tanpa kabel daya.\n"
-                       "GW-01 dicatu adaptor 5 VDC di dalam kantor lewat kabel NYY ± 22 m (lihat S-6).",
-            fontsize=7.4, ha="center", color="#444444")
-    title(fig, "Gambar S-1.", "Diagram satu garis catu daya", note="Diagram skematik — panjang kabel asumsi, diverifikasi di lapangan (HP-1).")
+    ax.text(23.25, 11.3, "PE/\nground", fontsize=6.8, color=GRN, ha="center")
+    earth(ax, 12.3, 2.0, 0.4); ax.text(12.8, 1.3, "grounding box (F.3)", fontsize=7, color=GRN)
+    ax.text(16.8, 0.35, "Catatan: GLD tanpa baterai (terminal BAT kosong). CH-02 mandiri panel surya. GW-01 dicatu adaptor 5 VDC di dalam kantor (lihat S-6).",
+            fontsize=7.2, ha="center", color="#444444")
+    title(fig, "Gambar S-1.", "Diagram satu garis catu daya (box Ex d berisi PSU, rapat 1 Des 2026)", note="Diagram skematik — panjang kabel asumsi, diverifikasi di lapangan (HP-1).")
     return save(fig, "skenario_S1_satu_garis.png")
 
 
@@ -206,7 +202,7 @@ def s3():
     # kabel + drip loop
     ax.plot([163, 163, 300, 300, 260, 260, 820], [640, 520, 520, 300, 300, 40, 40], color=ORG, lw=2.6)
     ax.annotate("", (860, 40), (800, 40), arrowprops=dict(arrowstyle="-|>", color=ORG, lw=1.6))
-    ax.text(700, 80, "ke JB di tengah klaster (± 16 m)", fontsize=7.8, ha="center", color=ORG)
+    ax.text(700, 80, "ke box Ex d JB-01 di tengah klaster (± 16 m)", fontsize=7.8, ha="center", color=ORG)
     # grounding
     ax.plot([-120, -260, -260], [5, 5, -20], color=GRN, lw=1.4); earth(ax, -260, -20, 40)
     ax.text(-560, -215, "Grounding stanchion (F.3)\nNYA hijau-kuning 6 mm²", fontsize=7.4, color=GRN, ha="center")
@@ -259,7 +255,7 @@ def s4():
     ax.add_patch(Rectangle((200, 1140), 30, 30, fc="#B08D57", ec=INK, lw=0.8))
     ax.plot([215, 215, 300, 300, 260, 260, 1150], [1140, 1020, 1020, 760, 760, 40, 40], color=PUR, lw=2.6)
     ax.annotate("", (1220, 40), (1130, 40), arrowprops=dict(arrowstyle="-|>", color=PUR, lw=1.6))
-    ax.text(820, 100, "kabel armoured 5 VDC ke JB ± 14 m", fontsize=7.8, ha="center", color=PUR)
+    ax.text(820, 100, "kabel armoured 5 VDC ke box Ex d JB-01 ± 14 m", fontsize=7.8, ha="center", color=PUR)
     ax.plot([-120, -330, -330], [5, 5, -20], color=GRN, lw=1.4); earth(ax, -330, -20, 40)
     ax.text(-560, -215, "Grounding stanchion (F.3)", fontsize=7.4, color=GRN, ha="center")
     call(ax, (160, 1750), "Antena LoRa tegak, tidak\nterhalang struktur di atasnya", (480, 2100))
@@ -371,16 +367,19 @@ def s6():
 def s7():
     fig, ax = new(10, 6.4); ax.set_xlim(0, 20); ax.set_ylim(0, 12.5)
     ax.add_patch(FancyBboxPatch((4.5, 3.2), 9, 7.4, boxstyle="round,pad=0.02,rounding_size=0.3", fc="#E9ECF1", ec=INK, lw=2))
-    ax.text(9.0, 10.0, "JB Ex d 4 entry — Helon HLBH31 (A.1)", ha="center", fontsize=8.8, fontweight="bold")
-    ax.text(9.0, 9.4, "Ex d · 4 entry M20 · IP66 · aluminium alloy · ready stock", ha="center", fontsize=7.8)
-    labels = ["24V+", "24V−", "5V+", "5V−", "PE"]
-    for i, t in enumerate(labels):
-        x = 5.6 + i * 1.5
-        ax.add_patch(Rectangle((x, 6.2), 1.1, 2.0, fc="white", ec=INK, lw=1))
-        ax.text(x + 0.55, 8.5, t, ha="center", fontsize=8.5, fontweight="bold",
-                color=ORG if "24" in t else (PUR if "5V" in t else GRN))
-    ax.add_patch(Rectangle((5.4, 5.9), 7.6, 0.25, fc=GRY, ec=INK, lw=0.6)); ax.text(9.2, 5.45, "rel DIN + terminal block", ha="center", fontsize=7.4)
-    entries = [("E1", "IN 24 & 5 VDC\n4 inti, panel", INK), ("E2", "OUT GLD-01\n± 16 m", ORG),
+    ax.text(9.0, 10.0, "Box Ex d berisi PSU — JB-01 (A.1, disuplai LGU)", ha="center", fontsize=8.8, fontweight="bold")
+    ax.text(9.0, 11.1, "rakitan Ex d bersertifikat · 4 entry M20 · IP66 · SS316 · lead time dikonfirmasi pemasok", ha="center", fontsize=7.8)
+    for x, w, t, sub, fc in ((5.0, 2.2, "PSU 24 V", "HDR-60-24", "#FFF1E0"), (7.4, 1.6, "PSU 5 V", "HDR-15-5", "#F1EBFF"),
+                             (9.2, 1.2, "F1 / F2", "fuse", "white")):
+        ax.add_patch(Rectangle((x, 6.4), w, 2.4, fc=fc, ec=INK, lw=1))
+        ax.text(x + w / 2, 7.9, t, ha="center", fontsize=7.6, fontweight="bold"); ax.text(x + w / 2, 7.3, sub, ha="center", fontsize=6.6)
+    for i, t in enumerate(["L", "N", "24+", "24−", "5+", "5−", "PE"]):
+        x = 10.6 + i * 0.4
+        ax.add_patch(Rectangle((x, 6.4), 0.36, 2.4, fc="white", ec=INK, lw=0.8))
+        ax.text(x + 0.18, 9.0, t, ha="center", fontsize=6.4, fontweight="bold", rotation=90,
+                color=ORG if "24" in t else (PUR if "5" in t else (GRN if t == "PE" else INK)))
+    ax.add_patch(Rectangle((4.9, 6.1), 8.6, 0.25, fc=GRY, ec=INK, lw=0.6)); ax.text(9.2, 5.65, "rel DIN: PSU, fuse, terminal block", ha="center", fontsize=7.4)
+    entries = [("E1", "IN 220 VAC\nL/N/PE, panel", INK), ("E2", "OUT GLD-01\n± 16 m", ORG),
                ("E3", "OUT GLD-02\n± 16 m", ORG), ("E4", "OUT CH-01\n± 14 m", PUR)]
     for i, (e, t, c) in enumerate(entries):
         x = 5.8 + i * 2.0
@@ -391,13 +390,13 @@ def s7():
     ax.text(9.2, 0.15, "Keempat entry terisi cable gland Ex d M20 (B.1) — tidak ada entry kosong, sehingga tidak perlu stopping plug.",
             ha="center", fontsize=7.6, color="#444444")
     earth(ax, 14.2, 4.5, 0.6); ax.plot([13.5, 14.2], [4.5, 4.5], color=GRN, lw=1.2)
-    ax.text(14.9, 3.6, "Grounding JB (F.3)\nke titik ground RU VI", fontsize=7.4, color=GRN)
-    ax.text(14.6, 8.6, "Pemasangan:\n• di tengah antara\n  GLD-01 & GLD-02\n• dibaut ke struktur/stanchion\n• entry menghadap ke bawah\n• tidak ada PSU di dalam JB\n• torsi tutup & gland\n  sesuai pabrikan",
+    ax.text(14.9, 3.6, "Grounding box (F.3)\nke titik ground RU VI", fontsize=7.4, color=GRN)
+    ax.text(14.6, 8.6, "Pemasangan:\n• di tengah antara\n  GLD-01 & GLD-02\n• dibaut ke struktur/stanchion\n• entry menghadap ke bawah\n• JANGAN dibuka saat\n  bertegangan (LOTO MCB)\n• torsi tutup & gland\n  sesuai pabrikan",
             fontsize=7.6, va="top", color="#333333")
-    ax.text(0.2, 8.6, "Pengkabelan:\nE1 → 24V+/24V−/5V+/5V−\nE2, E3 → 24V+/24V−\nE4 → 5V+/5V−\nPE → armour & earth\nArmour kabel dijepit\ndi cone gland",
+    ax.text(0.2, 8.6, "Pengkabelan:\nE1 → L/N/PE (220 VAC)\nE2, E3 → 24+/24− (F1)\nE4 → 5+/5− (F2)\nPE → armour & earth\nArmour kabel dijepit\ndi cone gland",
             fontsize=7.6, va="top", color="#333333")
-    title(fig, "Gambar S-7.", "Tata letak junction box (JB) dan entry kabel",
-          note="Ilustrasi teknis — susunan terminal final mengikuti unit dari pabrikan.")
+    title(fig, "Gambar S-7.", "Tata letak box Ex d berisi PSU (JB-01) dan entry kabel",
+          note="Ilustrasi teknis — susunan PSU & terminal final mengikuti rakitan bersertifikat dari pemasok.")
     return save(fig, "skenario_S7_jb.png")
 
 

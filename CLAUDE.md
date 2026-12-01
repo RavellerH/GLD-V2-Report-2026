@@ -181,6 +181,8 @@ Repo dokumentasi & pelaporan proyek **Gas Leak Detection (GLD) Tahap 2** — sis
 
 - 🆕 **25 Nov — paket rapat TÜV SÜD (Teams 26 Nov 14.30 WIB) dibuat** (dec:232): `Paket Meeting TUV SUD 26November2026/` — 01 assembly drawing (ekstrak cert doc rev 3.1), 02 user manual rev 1.0, 03 lembar EN target marking II 2G Ex db IIC T4 Gb −20…+60 °C + status IP66 & ISO 9001. Catatan internal rapat (00_*) disimpan lokal saja, di-.gitignore (repo public). RAB/penawaran Balongan juga tidak di-commit.
 
+- 🆕 **1 Des — RU VI Balongan: box Ex d disuplai LGU, berisi PSU** (dec:236): menggantikan PSU di panel RU VI + JB HLBH31 (dec:234). Panel RU VI kini hanya feeder 220 VAC + MCB; 220 VAC masuk area proses → box wajib rakitan Ex d bersertifikat lengkap dgn PSU, tidak dibuka bertegangan. Rencana rev 0.4, Skenario rev 0.5, Cable Schedule rev 0.3 diperbarui. Pemasok box belum dipilih; RAB lokal A.1 perlu diganti user.
+
 ## 4. Deliverable utama (`Deliverables/`)
 
 - `Deliverables/Dashboard_GLD_ProjectManagement.html` — dashboard manajemen proyek (biru #2B5FCB + charcoal). Versi cetak `Dashboard_GLD_ProjectManagement_Laporan.html` dibangun dari data dashboard ini via `scripts/build_dashboard_laporan_html.py`.

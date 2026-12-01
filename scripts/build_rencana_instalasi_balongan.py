@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Rencana Instalasi GLD RU VI Balongan (konfigurasi 26 Nov 2026).
+"""Rencana Instalasi GLD RU VI Balongan (konfigurasi 26 Nov 2026; box Ex d berisi PSU disuplai LGU, hasil rapat 1 Des 2026).
 
 Output: Deliverables/Rencana_Instalasi_GLD_RU-VI_Balongan.docx (+ PDF via Word COM)
 """
@@ -31,8 +31,8 @@ D3C = os.path.join(RB, "diagram_3d_balongan_gld.png")
 D3D = os.path.join(RB, "diagram_3d_balongan_gw.png")
 
 DOC_NO = "LGU/GLD/RI-BLG/2026-001"
-REV = "0.3 (Draf)"
-TANGGAL = "27 November 2026"
+REV = "0.4 (Draf)"
+TANGGAL = "1 Desember 2026"
 BLUE, INK, GRAY = "2B5FCB", "262321", "6B6B6B"
 
 
@@ -60,9 +60,9 @@ def build_diagram():
     zone(25, 3, 63, 54, "Area proses WHB (risiko rendah, survei 17 Nov)", "#FFF8EC")
     zone(91, 3, 28, 54, "Gedung kantor", "#EEF6EE")
 
-    box(3, 43, 18, 7, "PSU 24 VDC", "Mean Well HDR-60-24")
-    box(3, 32, 18, 7, "PSU 5 VDC + fuse", "HDR-15-5 · fuse F1/F2")
-    box(28, 34, 14, 9, "JB Ex d 4-way", "Helon HLBH31")
+    box(3, 38, 18, 9, "MCB 220 VAC", "feeder cadangan (RU VI)")
+    box(27, 32, 16, 13, "Box Ex d + PSU", "PSU 24 V & 5 V · F1/F2")
+    ax.text(35, 33.2, "JB-01 · disuplai LGU", ha="center", fontsize=6.8, color="#2B5FCB", fontweight="bold")
     box(50, 43, 15, 7, "GLD-01", "24 VDC · stanchion 1 m")
     box(50, 27, 15, 7, "GLD-02", "24 VDC · stanchion 1 m")
     box(70, 35, 15, 7, "CH-01", "5 VDC · stanchion 1,5 m")
@@ -72,11 +72,10 @@ def build_diagram():
     box(94, 6, 23, 7, "PC server + router", "dalam kantor")
 
     red, blu, grn = "#C0392B", "#2B5FCB", "#2E7D32"
-    wire((21.4, 46.5), (27.6, 40.5), red, text="24 VDC", toff=(1.5, 1.2))
-    wire((21.4, 35.5), (27.6, 37), red, text="5 VDC", toff=(1.5, -3.2))
-    wire((42.4, 40.5), (49.6, 46.5), red)
-    wire((42.4, 37.5), (49.6, 30.5), red)
-    ax.plot([35, 35, 73], [33.6, 22, 22], color=red, lw=1.8)
+    wire((21.4, 42.5), (26.6, 40.5), red, text="220 VAC", toff=(0, 1.4))
+    wire((43.4, 41.5), (49.6, 46.5), red, text="24 VDC", toff=(-1.5, 1.0))
+    wire((43.4, 37.5), (49.6, 30.5), red)
+    ax.plot([35, 35, 73], [31.6, 22, 22], color=red, lw=1.8)
     wire((73, 22), (73, 34.6), red)
     ax.text(54, 22.6, "NYFGbY 4×1,5 mm² (5 VDC ke CH-01)", fontsize=7, color=red, ha="center")
     wire((65.4, 46.5), (69.6, 40.5), blu, ls="--", lw=1.4)
@@ -167,7 +166,7 @@ def build_3d(path, box, title, show, up=1, zs=2.0, shear=0.45, squash=0.55, labe
         seg(ground("CH-01"), proj("CH-01"), red, lw=2)
         feed = (jb[0] - 7 * ppm, jb[1] + 4 * ppm * squash)
         seg(jb, feed, red, ls="--")
-        ax.annotate("ke panel RU VI\n(24 & 5 VDC, lokasi TBD)", feed, xytext=(feed[0] - 40 * up, feed[1] + 18 * up),
+        ax.annotate("ke MCB panel RU VI\n(220 VAC, lokasi TBD)", feed, xytext=(feed[0] - 40 * up, feed[1] + 18 * up),
                     fontsize=7.5, color="white", zorder=20, arrowprops=dict(arrowstyle="-", color=red),
                     bbox=dict(boxstyle="round,pad=0.25", fc=red, ec="none", alpha=0.92))
     # tiang & perangkat
@@ -186,7 +185,7 @@ def build_3d(path, box, title, show, up=1, zs=2.0, shear=0.45, squash=0.55, labe
         lab("CH-02", "CH-02  panel surya · tiang 6 m")
     if "JB" in show:
         pole("JB", col="#9E9E9E", lw=3); dev("JB", "#BDBDBD", "D", 11)
-        lab("JB", "JB Ex d 4-way", fc="#555555")
+        lab("JB", "Box Ex d + PSU (JB-01)", fc="#555555")
     if "GW-01" in show:
         g = ground("GW-01"); roof = proj("GW-01", ROOF); t = proj("GW-01")
         ax.plot([g[0], roof[0]], [g[1], roof[1]], color="white", lw=1.2, ls=":", zorder=6)
@@ -213,7 +212,7 @@ def build_3d(path, box, title, show, up=1, zs=2.0, shear=0.45, squash=0.55, labe
                        Line2D([], [], color=org, marker="s", ls="", ms=10, mec="k", label="GLD"),
                        Line2D([], [], color=pur, marker="s", ls="", ms=10, mec="k", label="Cluster Head"),
                        Line2D([], [], color=cya, marker="^", ls="", ms=10, mec="k", label="Gateway"),
-                       Line2D([], [], color="#BDBDBD", marker="D", ls="", ms=9, mec="k", label="Junction box")],
+                       Line2D([], [], color="#BDBDBD", marker="D", ls="", ms=9, mec="k", label="Box Ex d + PSU")],
               loc="upper right", fontsize=8.5, framealpha=0.95)
     ax.set_title(title, fontsize=11.5, fontweight="bold", color="#262321", loc="left")
     ax.text(0, oh + 4, f"Tinggi dibesarkan {zs:g}× terhadap skala horizontal. Posisi & tinggi = estimasi dari citra peta.",
@@ -523,7 +522,7 @@ def build():
         ("Nomor dokumen", DOC_NO), ("Revisi", REV), ("Tanggal", TANGGAL),
         ("Lokasi", "PT Kilang Pertamina Internasional RU VI Balongan, Indramayu — area WHB"),
         ("Lingkup", "2 GLD, 2 Cluster Head (CH), 1 Gateway, PC server lokal"),
-        ("Acuan", "Site survey & notulensi rapat 17 Nov 2026; rapat koordinasi 13 Nov 2026; contoh material RU VI (terminal box HEXLON, PSU TDK-Lambda); konfigurasi dikonfirmasi 26 Nov 2026"),
+        ("Acuan", "Site survey & notulensi rapat 17 Nov 2026; rapat koordinasi 13 Nov 2026; contoh material RU VI (terminal box HEXLON, PSU TDK-Lambda); konfigurasi 26 Nov 2026; rapat 1 Des 2026 (box Ex d berisi PSU disuplai LGU)"),
     ], [1.6, 5.25])
 
     h(d, "1. Tujuan dan batasan")
@@ -550,9 +549,9 @@ def build():
            "Foto 2. Rencana posisi GLD di lantai dasar sisi depan struktur WHB, di antara kolom beton dan pedestal, "
            "di bawah header pipa berinsulasi (foto survei 18 November 2026; wajah disamarkan).", Inches(3.3))
     table(d, ["ID", "Fungsi", "Posisi", "Catu daya", "Mounting", "Jarak (estimasi)"], [
-        ("GLD-01", "Sensor gas", "Lantai dasar WHB, di bawah pipa gas kuning (sisi kiri)", "24 VDC via JB", "Stanchion 2\" HDG 1 m + pelat U-bolt", "± 16 m ke CH-01"),
-        ("GLD-02", "Sensor gas", "Lantai dasar WHB, di bawah pipa gas kuning (sisi kanan), ± 22 m dari GLD-01", "24 VDC via JB", "Stanchion 2\" HDG 1 m + pelat U-bolt", "± 12 m ke CH-01"),
-        ("CH-01", "Relay LoRa dari 2 GLD", "Di antara GLD, di bawah struktur, posisi rendah ± 1,5 m (tanpa cahaya matahari)", "5 VDC via JB", "Stanchion 2\" HDG 1,5 m sendiri + bracket CH", "± 37 m ke CH-02"),
+        ("GLD-01", "Sensor gas", "Lantai dasar WHB, di bawah pipa gas kuning (sisi kiri)", "24 VDC dari box Ex d", "Stanchion 2\" HDG 1 m + pelat U-bolt", "± 16 m ke CH-01"),
+        ("GLD-02", "Sensor gas", "Lantai dasar WHB, di bawah pipa gas kuning (sisi kanan), ± 22 m dari GLD-01", "24 VDC dari box Ex d", "Stanchion 2\" HDG 1 m + pelat U-bolt", "± 12 m ke CH-01"),
+        ("CH-01", "Relay LoRa dari 2 GLD", "Di antara GLD, di bawah struktur, posisi rendah ± 1,5 m (tanpa cahaya matahari)", "5 VDC dari box Ex d", "Stanchion 2\" HDG 1,5 m sendiri + bracket CH", "± 37 m ke CH-02"),
         ("CH-02", "Relay LoRa ke Gateway", "Di luar struktur, terpapar matahari", "Panel surya + baterai CH", "Stanchion 2\" HDG 6 m + bracket panel surya", "± 78 m (garis lurus) ke GW-01"),
         ("GW-01", "Gateway LoRa", "Tepi atap carport depan gedung kantor (± 4 m)", "5 VDC, adaptor di dalam kantor", "Dudukan siku besi L 50×50×5 HDG ± 0,5 m", "—"),
         ("Server", "PC server lokal + router", "Dalam gedung kantor", "Stopkontak/UPS kantor", "—", "—"),
@@ -562,7 +561,7 @@ def build():
     figure(d, DIAG, "Gambar 2. Diagram satu garis catu daya dan jalur data.", Inches(6.85))
     h(d, "Model 3D instalasi", 2)
     para(d, "Model 3D berikut dibangun dari citra peta untuk memperlihatkan posisi dan ketinggian GLD, Cluster Head, "
-            "dan Gateway serta arah link LoRa. Junction box direncanakan di tengah antara GLD-01 dan GLD-02 (bawah struktur); rute kabel belum ditentukan sehingga tidak digambarkan "
+            "dan Gateway serta arah link LoRa. Box Ex d berisi PSU (JB-01) direncanakan di tengah antara GLD-01 dan GLD-02 (bawah struktur); rute kabel belum ditentukan sehingga tidak digambarkan "
             "(lihat diagram satu garis di atas dan Skenario Instalasi LGU/GLD/SI-BLG/2026-001). Tampilan A–B: ukuran perangkat dibesarkan 5× agar terlihat (tinggi tiang nyata); "
             "tampilan C–D: skala nyata. Posisi, bentuk bangunan, dan tinggi atap carport kantor (± 4 m) adalah estimasi dari citra.", size=9.5)
     figure(d, D3A, "Gambar 3. Gambaran lokasi: klaster WHB dan Gateway di tepi atap kantor.", Inches(6.85))
@@ -575,25 +574,32 @@ def build():
     figure(d, os.path.join(RB, "foto_posisi_gateway_carport.jpg"),
            "Foto 3. Posisi rencana GW-01 di tepi atap carport depan gedung kantor (foto survei 18 Nov 2026): siku L ± 0,5 m, "
            "Gateway di atas siku, antena di atas Gateway. Wajah dan pelat nomor disamarkan.", Inches(6.3))
-    para(d, "Catu daya. PSU 24 VDC (Mean Well HDR-60-24, disediakan LGU — unit DLP240-24-1 RU VI sudah discontinued) di panel RU VI (safe area), ditambah PSU 5 VDC "
-            "(Mean Well HDR-15-5) dan fuse per keluaran PSU (24 VDC & 5 VDC) di panel yang sama; percabangan ke tiap unit di JB. Dua jalur kabel armoured (24 VDC dan 5 VDC) ditarik ke "
-            "satu terminal box Ex d di lapangan, lalu dicabangkan ke GLD-01, GLD-02 (24 VDC) dan CH-01 (5 VDC). Tidak ada PSU di "
-            "lapangan. CH-02 mandiri dengan panel surya. Gateway dicatu 5 VDC dari adaptor di dalam kantor; tidak ada 220 VAC di luar gedung.")
+    para(d, "Catu daya (diperbarui sesuai rapat 1 Des 2026). Satu box Ex d berisi PSU (JB-01, disuplai LGU) dipasang di lapangan, di tengah antara GLD-01 dan GLD-02. "
+            "Di dalamnya: PSU 24 VDC (Mean Well HDR-60-24 — unit DLP240-24-1 contoh RU VI sudah discontinued), PSU 5 VDC (Mean Well HDR-15-5), "
+            "fuse per keluaran (F1 24 VDC, F2 5 VDC) dan terminal block percabangan. Panel RU VI hanya menyediakan feeder 220 VAC dengan MCB "
+            "(disarankan dilengkapi RCD 30 mA) yang ditarik dengan satu kabel armoured ke box. Dari box, kabel armoured dicabangkan ke GLD-01, GLD-02 "
+            "(24 VDC) dan CH-01 (5 VDC). CH-02 mandiri dengan panel surya. Gateway dicatu 5 VDC dari adaptor di dalam kantor.")
+    note(d, "Konsekuensi box berisi PSU: (1) 220 VAC kini masuk ke area proses, sehingga box harus berupa rakitan Ex d bersertifikat lengkap "
+            "dengan PSU & komponen di dalamnya (bukan box kosong bersertifikat komponen \"U\" yang diisi sendiri), dan kelas suhu rakitan mengikuti "
+            "panas buang PSU; (2) box Ex d tidak boleh dibuka dalam keadaan bertegangan — penggantian/pelepasan fuse F1/F2 hanya setelah MCB di panel "
+            "RU VI di-LOTO dan gas test, sesuai PTW; (3) lead time rakitan bersertifikat dikonfirmasi pemasok (kemungkinan indent).")
     para(d, "Jalur data. GLD-01 dan GLD-02 mengirim data via LoRa ke CH-01, diteruskan ke CH-02, lalu ke Gateway di tepi atap "
             "kantor. Gateway meneruskan ke PC server lokal di dalam kantor (rencana: Wi-Fi 2,4 GHz ke router LGU, seperti skema RU IV; "
             "perlu dikonfirmasi). Sistem berdiri sendiri (standalone/advisory), tidak terhubung ke DCS.")
     table(d, ["Ruas", "Kabel", "Panjang (asumsi)", "Keterangan"], [
-        ("Panel RU VI → JB (24 & 5 VDC)", "NYFGbY 4×1,5 mm² (4 inti: ±24 V, ±5 V)", "± 30 m", "1 kabel; jarak panel belum diukur"),
-        ("JB → GLD-01 / GLD-02", "NYFGbY 4×1,5 mm²", "± 16 m / ± 16 m", "JB di tengah antara GLD-01 & GLD-02; gland Ex d M20 di kedua ujung"),
-        ("JB → CH-01", "NYFGbY 4×1,5 mm²", "± 14 m", "5 VDC; cek jatuh tegangan"),
+        ("Panel RU VI (MCB) → box Ex d (220 VAC)", "NYFGbY 4×1,5 mm² (inti: L / N / PE / cadangan)", "± 30 m", "1 kabel; jarak panel belum diukur"),
+        ("Box Ex d → GLD-01 / GLD-02", "NYFGbY 4×1,5 mm²", "± 16 m / ± 16 m", "Box di tengah antara GLD-01 & GLD-02; gland Ex d M20 di kedua ujung"),
+        ("Box Ex d → CH-01", "NYFGbY 4×1,5 mm²", "± 14 m", "5 VDC; cek jatuh tegangan"),
         ("Adaptor kantor → GW-01", "NYY 2C 1,5 mm² tahan UV + conduit", "± 22 m", "5 VDC, beban ± 0,73 W"),
     ], [1.75, 2.0, 1.1, 2.0], size=8.5)
     para(d, "Total kabel NYFGbY 4×1,5 mm² ± 76 m (estimasi termasuk allowance ± 10 %, lihat Cable Schedule LGU/GLD/CS-BLG/2026-001). Karena panjang masih asumsi, BoQ dilebihkan menjadi 3 roll 50 m (150 m, ± 2×); kabel NYY 1 roll 50 m.", size=9.5)
 
-    h(d, "4. Junction box dan metode mounting")
-    bullet(d, "Junction box: terminal box Helon HLBH31-D/M20×1.5F atau setara kualitas (Ex db IIC T6 Gb, 4 entry M20 × 1,5 bawaan pabrik, IP66) — "
-              "satu-satunya item indent (2–4 minggu) demi sertifikat terverifikasi; 1 input kabel 4 inti (24 V & 5 V) + 3 output (GLD-01, GLD-02, CH-01). Enclosure Ex d tidak boleh dilubangi di lapangan karena membatalkan "
-              "sertifikat; keempat entry terpakai sehingga tidak perlu stopping plug.")
+    h(d, "4. Box Ex d berisi PSU dan metode mounting")
+    bullet(d, "Box Ex d berisi PSU (JB-01, disuplai LGU, menggantikan terminal box Helon HLBH31 dan PSU di panel RU VI): rakitan Ex d bersertifikat "
+              "(ATEX/IECEx; grup gas sesuai klasifikasi area RU VI, target IIC), bodi SS316 sesuai notulensi survei, IP66, 4 entry M20 × 1,5 bawaan pabrik — "
+              "1 input 220 VAC + 3 output (GLD-01, GLD-02 24 VDC; CH-01 5 VDC); isi: PSU 24 VDC & 5 VDC rel DIN, fuse F1/F2, terminal block, terminal earth dalam & luar. "
+              "Ukuran dalam disesuaikan PSU (indikatif ≥ 300 × 250 × 150 mm). Enclosure Ex d tidak boleh dilubangi di lapangan karena membatalkan sertifikat; "
+              "keempat entry terpakai sehingga tidak perlu stopping plug. Spesifikasi & pemasok final dikonfirmasi LGU.")
     bullet(d, "GLD: stanchion pipa 2\" Sch 40 HDG, tinggi 1 m di atas pelat dasar 240 × 240 × 10 mm (anchor bolt), pelat dudukan "
               "250 × 250 × 5 mm SS304 dengan 2 U-bolt 2\" M10. Casing GLD tipe mesh sensor di depan (tutup depan bermesh), mesh menghadap "
               "area pantau dan tidak tertutup; tipe mesh di bawah belum disetujui.")
@@ -607,21 +613,21 @@ def build():
 
     h(d, "5. Pembagian tanggung jawab")
     table(d, ["Pihak", "Tanggung jawab"], [
-        ("LGU & ITB", "Suplai GLD, CH, panel surya CH, Gateway (dengan adaptor), router; basis desain bracket; supervisi teknis & QA; "
+        ("LGU & ITB", "Suplai GLD, CH, panel surya CH, Gateway (dengan adaptor), router, box Ex d berisi PSU 24/5 VDC (JB-01); basis desain bracket; supervisi teknis & QA; "
                       "terminasi di unit GLD/CH, energize, konfigurasi, commissioning, dan berita acara"),
-        ("RU VI Balongan", "Izin kerja/HSE, persetujuan titik & klasifikasi area, sumber 220 VAC & ruang di panel & stopkontak/UPS "
+        ("RU VI Balongan", "Izin kerja/HSE, persetujuan titik & klasifikasi area, feeder 220 VAC + MCB di panel & stopkontak/UPS "
                            "kantor, akses atap kantor, PC server/jaringan sesuai kesepakatan"),
-        ("Pelaksana instalasi", "Penyediaan & pemasangan stanchion, bracket, dudukan Gateway, JB, cable gland, penarikan kabel, "
+        ("Pelaksana instalasi", "Penyediaan & pemasangan stanchion, bracket, dudukan Gateway, cable gland, penarikan kabel, pemasangan box Ex d (dari LGU), "
                                 "grounding (pelaksana RU VI, atau jasa instalasi LGU bila diambil sesuai penawaran)"),
     ], [1.5, 5.35])
 
     h(d, "6. Tahapan kerja")
     table(d, ["No", "Tahap", "Kegiatan", "PIC", "Durasi"], [
-        ("1", "Konfirmasi desain", "Validasi titik & rute kabel, jarak panel–JB, cara pasang CH-01, jalur data GW–server", "LGU + RU VI", "1 minggu"),
-        ("2", "Pengadaan & fabrikasi", "PO terminal box Helon HLBH31 lebih dulu (indent 2–4 minggu); material lain ready stock; fabrikasi stanchion/bracket/siku di bengkel lokal", "Pelaksana / LGU", "± 2–4 minggu (JB)"),
+        ("1", "Konfirmasi desain", "Validasi titik & rute kabel, jarak panel–box Ex d, cara pasang CH-01, jalur data GW–server", "LGU + RU VI", "1 minggu"),
+        ("2", "Pengadaan & fabrikasi", "PO box Ex d berisi PSU (rakitan bersertifikat, LGU) lebih dulu — lead time dikonfirmasi pemasok; material lain ready stock; fabrikasi stanchion/bracket/siku di bengkel lokal", "LGU / pelaksana", "Sesuai lead time box"),
         ("3", "Izin kerja & HSE", "Permit, JSA, toolbox meeting, isolasi panel (LOTO)", "RU VI + pelaksana", "Paralel tahap 2"),
-        ("4", "Pekerjaan mekanis", "Pengecoran/anchor stanchion, pasang bracket, JB, dudukan GW", "Pelaksana", "2 hari"),
-        ("5", "Pengkabelan", "Penarikan kabel, gland, terminasi di JB & panel, grounding, kabel GW", "Pelaksana", "2 hari"),
+        ("4", "Pekerjaan mekanis", "Pengecoran/anchor stanchion, pasang bracket, box Ex d, dudukan GW", "Pelaksana", "2 hari"),
+        ("5", "Pengkabelan", "Penarikan kabel, gland, terminasi di box Ex d & MCB panel, grounding, kabel GW", "Pelaksana", "2 hari"),
         ("6", "Pemasangan perangkat", "Mount GLD, CH-01, CH-02 + panel surya, Gateway", "LGU (QA) + pelaksana", "1 hari"),
         ("7", "Energize & commissioning", "Uji tegangan, LoRa per hop, alarm push, data di server", "LGU", "2 hari"),
         ("8", "Serah terima", "Berita acara instalasi & commissioning, awal masa uji", "LGU + RU VI", "—"),
@@ -632,7 +638,7 @@ def build():
     table(d, ["No", "Uji", "Kriteria terima"], [
         ("C-1", "Tegangan di terminal GLD-01/02", "24 VDC ± 10 % saat fan aktif"),
         ("C-2", "Tegangan di terminal CH-01", "5 VDC ± 5 % saat transmit"),
-        ("C-3", "Kontinuitas & isolasi kabel, grounding", "Tidak ada hubung singkat; earthing JB & stanchion terhubung"),
+        ("C-3", "Kontinuitas & isolasi kabel, grounding", "Tidak ada hubung singkat; earthing box Ex d & stanchion terhubung"),
         ("C-4", "Link LoRa per hop (GLD→CH-01→CH-02→GW)", "RSSI lebih baik dari −90 dBm, tanpa paket hilang beruntun"),
         ("C-5", "Data normal sampai server", "Data tiap GLD tampil di dashboard sesuai interval"),
         ("C-6", "Alarm push", "Gas uji pada GLD memicu alarm di server tanpa pull request"),
@@ -641,8 +647,10 @@ def build():
     ], [0.5, 3.0, 3.35], size=8.6)
 
     h(d, "8. Hal yang perlu dikonfirmasi")
-    for t in ["Lokasi panel RU VI dan jarak panel ke junction box (menentukan panjang kabel dan penampang jalur 5 VDC).",
-              "Sumber 220 VAC dan ruang rel DIN di panel RU VI untuk PSU 24 VDC, PSU 5 VDC & fuse (disediakan LGU).",
+    for t in ["Lokasi panel RU VI dan jarak panel ke box Ex d (menentukan panjang kabel feeder 220 VAC).",
+              "Feeder 220 VAC cadangan + MCB (disarankan RCD 30 mA) di panel RU VI untuk box Ex d berisi PSU.",
+              "Klasifikasi area titik box Ex d dan grup gas yang disyaratkan RU VI (menentukan sertifikat rakitan box: IIB atau IIC, kelas suhu).",
+              "Persetujuan RU VI bahwa 220 VAC masuk ke area proses melalui box Ex d (perubahan dari konfigurasi 26 Nov: PSU di panel safe area).",
               "Izin pengeboran lantai beton untuk anchor stanchion GLD-01, GLD-02 dan CH-01 di bawah struktur WHB.",
               "Jalur data Gateway ke PC server (Wi-Fi ke router di kantor, atau LAN) dan lokasi PC server.",
               "Akses ke atap kantor dan izin memasang dudukan siku besi; titik masuk kabel Gateway ke dalam gedung.",
@@ -652,15 +660,12 @@ def build():
 
     h(d, "Lampiran — Daftar material (kuantitas)")
     table(d, ["Kode", "Material", "Qty", "Satuan"], [
-        ("A.1", "Terminal box Ex d 4 entry M20 (Helon HLBH31 atau setara kualitas)", "1", "unit"),
+        ("A.1", "Box Ex d berisi PSU 24 VDC (HDR-60-24) & 5 VDC (HDR-15-5), fuse F1/F2, terminal block; rakitan bersertifikat, SS316, 4 entry M20 — disuplai LGU", "1", "unit"),
         ("B.1", "Cable gland armoured M20 × 1,5 Ex d", "8", "pcs"),
         ("B.3", "Cable gland armoured M20 non-Ex (sisi panel)", "1", "pcs"),
         ("C.1", "Kabel armoured NYFGbY 4×1,5 mm² (ready stock)", "3", "roll 50 m"),
         ("C.2", "Kabel NYY 2C 1,5 mm² tahan UV (Gateway)", "1", "roll 50 m"),
         ("C.3", "Conduit & klem jalur kabel Gateway", "1", "lot"),
-        ("D.1", "PSU 24 VDC Mean Well HDR-60-24 (di panel RU VI)", "1", "unit"),
-        ("D.2", "PSU 5 VDC Mean Well HDR-15-5 (di panel RU VI)", "1", "unit"),
-        ("D.3", "Fuse terminal & terminal block di panel RU VI", "1", "set"),
         ("E.1", "Stanchion GLD 2\" HDG 1 m", "2", "set"),
         ("E.2", "Stanchion CH-02 2\" HDG 6 m", "1", "set"),
         ("E.3", "Bracket GLD (pelat U-bolt)", "2", "set"),
@@ -669,9 +674,9 @@ def build():
         ("E.6", "Dudukan Gateway siku L ± 0,5 m + kaki", "1", "set"),
         ("E.7", "Stanchion CH-01 2\" HDG 1,5 m", "1", "set"),
         ("F.1", "Aksesoris terminasi (skun, heat-shrink, label, earth tag)", "3", "set"),
-        ("F.3", "Material grounding (GLD-01, GLD-02, JB, CH-01, CH-02)", "5", "set"),
+        ("F.3", "Material grounding (GLD-01, GLD-02, box Ex d, CH-01, CH-02)", "5", "set"),
     ], [0.6, 4.35, 0.7, 1.2], size=8.6)
-    para(d, "Perangkat GLD, CH, panel surya CH, Gateway beserta adaptor, dan router disediakan LGU (tidak termasuk daftar di atas).", size=9, italic=True)
+    para(d, "Perangkat GLD, CH, panel surya CH, Gateway beserta adaptor, dan router disediakan LGU (tidak termasuk daftar di atas). PSU 24/5 VDC & fuse kini berada di dalam box A.1 (item D.1–D.3 lama dihapus).", size=9, italic=True)
 
     d.save(OUT)
     print("written", OUT)

@@ -112,7 +112,7 @@ def build_layout(ax):
         cable(ax, p3)
     x, y = iso(jb[0] - 9 * U[0] - 4 * V[0], jb[1] - 9 * U[1] - 4 * V[1], 0.3)
     ax.annotate("", (x - 2.5, y - 1.4), (x, y), arrowprops=dict(arrowstyle="-|>", color="#007A94", lw=1.2))
-    ax.text(x - 3, y - 2.6, "W-01 (4 inti, 24 & 5 VDC) ke PANEL RU VI\n(lokasi & rute menunggu konfirmasi, ± 30 m)", fontsize=6.3, color="#007A94", ha="center")
+    ax.text(x - 3, y - 2.6, "W-01 (220 VAC, L/N/PE) ke MCB PANEL RU VI\n(lokasi & rute menunggu konfirmasi, ± 30 m)", fontsize=6.3, color="#007A94", ha="center")
     # grounding stanchion & JB
     for k, p in (("GLD-01", g1), ("GLD-02", g2), ("CH-01", c1), ("CH-02", c2), ("JB", (jb[0] - .8, jb[1] + .8))):
         line3(ax, [(p[0], p[1], 0), (p[0] + .9, p[1] - .9, 0)], color=GRN, lw=1.0)
@@ -198,12 +198,12 @@ def sheet1(title_block):
     bg.text(0.03, 0.93, "Proposed cable routing (isometrik, tanpa skala) dari posisi titik 27 Nov 2026 · format mengikuti MoC 15769/RU IV",
             fontsize=8.5, color="#444", va="top")
     a = fig.add_axes([0.03, 0.43, 0.6, 0.48]); r1 = build_layout(a)
-    bg.text(0.035, 0.44, "DETAIL A — Klaster WHB (catu daya 24/5 VDC dari JB-01)", fontsize=8, fontweight="bold")
+    bg.text(0.035, 0.44, "DETAIL A — Klaster WHB (220 VAC ke JB-01 = box Ex d berisi PSU; 24/5 VDC dari JB-01)", fontsize=8, fontweight="bold")
     b = fig.add_axes([0.66, 0.50, 0.31, 0.36]); r2 = build_gw(b)
     bg.text(0.665, 0.48, "DETAIL B — Gateway & ruang kantor (skematik)", fontsize=8, fontweight="bold")
     bg.add_patch(Rectangle((0.655, 0.47), 0.32, 0.43, fc="none", ec=GRY, lw=0.6, ls="--"))
     arm = "NYFGbY 4×1,5 mm² (ready stock)"
-    data = [("W-01", "Panel RU VI (PSU 24 V F1 & 5 V F2)", "JB-01", arm + " · 4 inti", 27.0)]
+    data = [("W-01", "Panel RU VI (MCB 220 VAC)", "JB-01 (box Ex d + PSU)", arm + " · L/N/PE", 27.0)]
     cab = {"W-03": arm, "W-04": arm, "W-05": arm, "W-06": "NYY 2×1,5 mm² UV + conduit", "W-08": "UTP Cat6"}
     frm = {"W-03": "JB-01", "W-04": "JB-01", "W-05": "JB-01", "W-06": "Adaptor 5 V (kantor, UPS)", "W-08": "Router"}
     for t, k, L in r1 + r2:
@@ -235,7 +235,7 @@ def sheet1(title_block):
     bg.text(x0, y - 0.012, f"Total NYFGbY 4×1,5 mm² (W-01, W-03…W-05) ≈ {tot_arm} m (asumsi) → BoQ dilebihkan: 3 roll × 50 m = 150 m. Grounding E-01…E-05: NYA 1×6 mm² hijau-kuning, 5 × ± 5 m. "
             "W-01: panjang asumsi (lokasi panel RU VI belum ditentukan).", fontsize=6.8, va="top")
     notes = ["1. Jalur kabel merupakan proposed cable routing dari posisi titik pada peta (27 Nov 2026); diverifikasi saat survei (HP-1).",
-             "2. Semua kabel daya NYFGbY 4×1,5 mm² (ready stock); JB-01 = terminal box Ex d Helon HLBH31, 4 entry M20; gland Ex d M20 di JB-01 dan GLD.",
+             "2. Semua kabel daya NYFGbY 4×1,5 mm² (ready stock); JB-01 = box Ex d berisi PSU 24/5 VDC (rakitan bersertifikat, LGU), 4 entry M20; W-01 = 220 VAC.",
              "3. Estimasi panjang = rute horizontal mengikuti grid struktur WHB + jalur vertikal + allowance 10 % (min. 2 m) untuk",
              "    terminasi, cable dressing dan toleransi instalasi; dipakai sebagai dasar BoQ.",
              "4. Kabel diklem pada struktur/lantai, atau memakai cable tray/conduit bila diminta RU VI; segregasi dari kabel proses.",

@@ -19,15 +19,15 @@ INK, ORG, PUR, CYA, GRN, BLU, GRY = "#262321", "#E07B00", "#7B4FD6", "#00838F", 
 
 ARM = "NYFGbY 4×1,5 mm² 0,6/1 kV\n(armour pita baja, ready stock)"
 ROWS = [  # tag, dari, ke, jenis, inti, tegangan, panjang, gland asal, gland tujuan, keterangan, warna
-    ("W-01", "Panel RU VI\nPSU 24 V (F1) & 5 V (F2)", "JB · E1", ARM, "+24 / −24 / +5 / −5", "24 & 5 VDC", "± 30", "B.3 CW M20 (non-Ex)", "B.1 Ex d M20", "Rute & jarak panel diverifikasi (HP-1)", ORG),
-    ("W-03", "JB · E2", "GLD-01", ARM, "L+ / L− / PE", "24 VDC", "± 16", "B.1 Ex d M20", "B.1 Ex d M20", "JB di tengah antara GLD-01 & GLD-02", ORG),
-    ("W-04", "JB · E3", "GLD-02", ARM, "L+ / L− / PE", "24 VDC", "± 16", "B.1 Ex d M20", "B.1 Ex d M20", "Diklem ke struktur/lantai, drip loop", ORG),
-    ("W-05", "JB · E4", "CH-01", ARM, "+ / − (PE)", "5 VDC", "± 14", "B.1 Ex d M20", "Adaptor M20 + CW M20*", "Naik ke stanchion 1,5 m", PUR),
+    ("W-01", "Panel RU VI\nMCB feeder 220 VAC", "JB-01 · E1", ARM, "L / N / PE / cad.", "220 VAC", "± 30", "B.3 CW M20 (non-Ex)", "B.1 Ex d M20", "Rute & jarak panel diverifikasi (HP-1)", INK),
+    ("W-03", "JB-01 · E2", "GLD-01", ARM, "L+ / L− / PE", "24 VDC", "± 16", "B.1 Ex d M20", "B.1 Ex d M20", "JB-01 di tengah antara GLD-01 & GLD-02", ORG),
+    ("W-04", "JB-01 · E3", "GLD-02", ARM, "L+ / L− / PE", "24 VDC", "± 16", "B.1 Ex d M20", "B.1 Ex d M20", "Diklem ke struktur/lantai, drip loop", ORG),
+    ("W-05", "JB-01 · E4", "CH-01", ARM, "+ / − (PE)", "5 VDC", "± 14", "B.1 Ex d M20", "Adaptor M20 + CW M20*", "Naik ke stanchion 1,5 m", PUR),
     ("W-06", "Adaptor 5 V\n(kantor, UPS)", "GW-01", "NYY 2×1,5 mm² tahan UV\n+ conduit fleksibel", "+ / −", "5 VDC", "± 22", "—", "Adaptor M20 + nylon M20*", "Tembusan dinding disegel", CYA),
     ("W-07", "Panel surya\nCH-02 (± 2,5 m)", "CH-02 (± 4,2 m)", "Kabel PV bawaan panel\n(min. 2×2,5 mm² UV)", "+ / −", "≤ 24 VDC", "± 2", "MC4 / bawaan", "Adaptor M20 + nylon M20*", "Diklem UV ke tiang", GRN),
     ("W-08", "Router", "PC server", "UTP Cat6", "4 pair", "—", "± 2", "RJ45", "RJ45", "Jaringan lokal, tanpa internet", BLU),
     ("W-09", "PC server NIC-2", "Intranet kantor", "UTP Cat6", "4 pair", "—", "s.d.k.", "RJ45", "RJ45", "Opsional, izin IT RU VI", GRY),
-    ("E-01…E-05", "Stanchion GLD-01/02,\nJB, CH-01, CH-02", "Titik ground RU VI", "NYA 1×6 mm² hijau-kuning", "PE", "—", "5 × ± 5", "Skun + earth clamp", "Skun", "F.3", GRN),
+    ("E-01…E-05", "Stanchion GLD-01/02,\nJB-01, CH-01, CH-02", "Titik ground RU VI", "NYA 1×6 mm² hijau-kuning", "PE", "—", "5 × ± 5", "Skun + earth clamp", "Skun", "F.3", GRN),
 ]
 HEAD = ["No. kabel", "Dari", "Ke", "Jenis kabel", "Inti", "Tegangan", "Panjang (m)", "Gland/entry asal", "Gland/entry tujuan", "Rute / keterangan"]
 COLW = [0.055, 0.09, 0.075, 0.17, 0.065, 0.055, 0.06, 0.11, 0.115, 0.13]
@@ -53,7 +53,7 @@ def build():
     ax.add_patch(Rectangle((0.012, 0.015), 0.976, 0.97, fc="none", ec=INK, lw=1.6))
     ax.add_patch(Rectangle((0.018, 0.021), 0.964, 0.958, fc="none", ec=INK, lw=0.5))
     ax.text(0.03, 0.955, "CABLE SCHEDULE — INSTALASI GLD RU VI BALONGAN", fontsize=14, fontweight="bold", va="top")
-    ax.text(0.03, 0.93, "Catu daya 24/5 VDC, jalur data lokal, dan grounding · posisi titik per 27 Nov 2026", fontsize=8.5, color="#444", va="top")
+    ax.text(0.03, 0.93, "Feeder 220 VAC ke box Ex d berisi PSU, catu 24/5 VDC, jalur data lokal, dan grounding · posisi titik per 27 Nov 2026 · box Ex d berisi PSU per rapat 1 Des 2026", fontsize=8.5, color="#444", va="top")
 
     # ---------------- diagram routing
     Y0 = 0.56
@@ -62,15 +62,13 @@ def build():
     for x, w, t in zones:
         ax.add_patch(Rectangle((x, Y0), w, 0.335, fc="#F7F9FC", ec=GRY, lw=0.7, ls="--"))
         ax.text(x + 0.005, Y0 + 0.325, t, fontsize=7, fontweight="bold", color="#4A5568", va="top")
-    block(ax, 0.045, 0.80, 0.065, 0.04, "PSU 24 V", "HDR-60-24", "#FFF1E0")
-    block(ax, 0.045, 0.66, 0.065, 0.04, "PSU 5 V", "HDR-15-5", "#F1EBFF")
-    for y, t in ((0.82, "F1"), (0.68, "F2")):
-        ax.add_patch(Rectangle((0.125, y - 0.008), 0.025, 0.016, fc="white", ec=INK, lw=0.8)); ax.text(0.1375, y + 0.017, t, fontsize=6.3, ha="center")
-        ax.plot([0.11, 0.125], [y, y], color=INK, lw=0.9)
-    ax.text(0.0775, 0.605, "220 VAC dari panel/UPS RU VI\n(lingkup RU VI)", fontsize=6.2, ha="center", color="#555")
+    block(ax, 0.045, 0.80, 0.11, 0.04, "220 VAC", "panel/UPS RU VI", "#EEF3FC")
+    block(ax, 0.045, 0.72, 0.11, 0.045, "MCB + RCD 30 mA*", "feeder cadangan", "#EEF3FC")
+    ax.plot([0.10, 0.10], [0.80, 0.765], color=INK, lw=1.0)
+    ax.text(0.10, 0.665, "Lingkup RU VI.\n*RCD disarankan; MCB di-LOTO\nsaat box Ex d dibuka", fontsize=6.2, ha="center", color="#555")
     # JB
     ax.add_patch(FancyBboxPatch((0.255, 0.68), 0.075, 0.13, boxstyle="round,pad=0.002,rounding_size=0.008", fc="#E9ECF1", ec=INK, lw=1.4))
-    ax.text(0.2925, 0.795, "JB Ex d", ha="center", fontsize=7.6, fontweight="bold"); ax.text(0.2925, 0.78, "HLBH31 · 4 entry", ha="center", fontsize=6.2)
+    ax.text(0.2925, 0.795, "JB-01 Ex d", ha="center", fontsize=7.6, fontweight="bold"); ax.text(0.2925, 0.78, "berisi PSU 24/5 V (LGU)", ha="center", fontsize=6.0)
     for i, e in enumerate(["E1", "E2", "E3", "E4"]):
         ax.text(0.2925, 0.762 - i * 0.017, e, ha="center", fontsize=6.2, color="#555")
     block(ax, 0.47, 0.83, 0.07, 0.04, "GLD-01", "24 VDC · 1 m", "#FFF1E0")
@@ -82,8 +80,7 @@ def build():
     block(ax, 0.70, 0.68, 0.07, 0.04, "Adaptor 5 V", "UPS kantor", "#FFF1E0")
     block(ax, 0.80, 0.68, 0.06, 0.04, "Router", "Wi-Fi 2,4 GHz", "#EEF3FC")
     block(ax, 0.89, 0.68, 0.065, 0.04, "PC server", "lokal", "#EEF3FC")
-    ax.plot([0.15, 0.19, 0.19], [0.82, 0.82, 0.79], color=ORG, lw=1.2); wire(ax, [(0.19, 0.79), (0.255, 0.762)], INK, "W-01 (4 inti)", (0.222, 0.80))
-    ax.plot([0.15, 0.19, 0.19], [0.68, 0.68, 0.79], color=PUR, lw=1.2)
+    wire(ax, [(0.155, 0.742), (0.19, 0.742), (0.19, 0.762), (0.255, 0.762)], INK, "W-01 220 VAC", (0.222, 0.79))
     wire(ax, [(0.33, 0.728), (0.40, 0.728), (0.40, 0.85), (0.47, 0.85)], ORG, "W-03", (0.40, 0.81))
     wire(ax, [(0.33, 0.711), (0.43, 0.711), (0.43, 0.76), (0.47, 0.76)], ORG, "W-04", (0.445, 0.735))
     wire(ax, [(0.33, 0.694), (0.38, 0.694), (0.38, 0.67), (0.47, 0.67)], PUR, "W-05", (0.415, 0.67))
@@ -102,13 +99,13 @@ def build():
         ax.plot([x, x], [y, y - 0.012], color=GRN, lw=1.0)
         for k, w in enumerate((0.008, 0.005, 0.002)):
             ax.plot([x - w, x + w], [y - 0.012 - k * 0.004] * 2, color=GRN, lw=1.0)
-    ax.text(0.235, 0.625, "E-01…E-05: grounding stanchion & JB → titik ground RU VI", fontsize=6.3, color=GRN)
+    ax.text(0.235, 0.625, "E-01…E-05: grounding stanchion & JB-01 → titik ground RU VI", fontsize=6.3, color=GRN)
     # legenda
     lx, ly = 0.03, 0.535
-    for i, (c, t, ls) in enumerate([(ORG, "24 VDC (armoured)", "-"), (PUR, "5 VDC (armoured)", "-"), (CYA, "5 VDC Gateway (NYY)", "-"),
+    for i, (c, t, ls) in enumerate([(INK, "220 VAC (armoured)", "-"), (ORG, "24 VDC (armoured)", "-"), (PUR, "5 VDC (armoured)", "-"), (CYA, "5 VDC Gateway (NYY)", "-"),
                                      (GRN, "PV / grounding", "-"), (BLU, "LAN Cat6 / LoRa (putus-putus)", "-"), (GRY, "Opsional", "--")]):
-        ax.plot([lx + i * 0.16, lx + i * 0.16 + 0.025], [ly, ly], color=c, lw=2.2, ls=ls)
-        ax.text(lx + i * 0.16 + 0.03, ly, t, fontsize=6.8, va="center")
+        ax.plot([lx + i * 0.137, lx + i * 0.137 + 0.025], [ly, ly], color=c, lw=2.2, ls=ls)
+        ax.text(lx + i * 0.137 + 0.03, ly, t, fontsize=6.8, va="center")
 
     # ---------------- tabel cable schedule
     tx, ty, rh, hh = 0.03, 0.505, 0.0295, 0.026
@@ -132,7 +129,7 @@ def build():
         ax.plot([x_, x_], [ty, y], color="#C8CDD6", lw=0.5)
     ax.add_patch(Rectangle((tx, y), xs[-1] - tx, ty - y, fc="none", ec=INK, lw=1.0))
     ax.text(tx, y - 0.012, "* Adaptor ulir dalam M20×1,5 (bubut) + gland non-Ex untuk CH/GW: usulan, menunggu persetujuan. "
-            "Gland Ex d hanya pada JB dan GLD. Semua panjang = estimasi dari peta, diverifikasi di lapangan (HP-1).",
+            "Gland Ex d hanya pada JB-01 dan GLD. Semua panjang = estimasi dari peta, diverifikasi di lapangan (HP-1).",
             fontsize=6.6, color="#444", va="top")
 
     # ---------------- ringkasan & warna inti & title block
@@ -144,11 +141,10 @@ def build():
         ax.text(bx, by + 0.065 - i * 0.017, "• " + t, fontsize=6.8)
     cx = 0.40
     ax.text(cx, by + 0.085, "IDENTIFIKASI INTI (NYFGbY 4×1,5)", fontsize=7.6, fontweight="bold")
-    ax.text(cx, by + 0.032, "W-01: 4 inti = +24 / −24 / +5 / −5 (sleeve label). W-03…W-05: 2 inti +/−, 1 PE, 1 cadangan.", fontsize=6.4, color="#444")
+    ax.text(cx, by + 0.028, "W-01 (220 VAC): coklat = L, biru = N, hijau-kuning = PE, hitam = cadangan.\nW-03…W-05: 2 inti +/−, 1 PE, 1 cadangan.\nLabel kabel UV di kedua ujung. Armour dijepit di cone gland → PE.", fontsize=6.3, color="#444", va="top", linespacing=1.4)
     for i, (c, t) in enumerate([("#8B4513", "Coklat = + (L+)"), ("#1F5FBF", "Biru = − (L−/0 V)"), ("#2E8B2E", "Hijau-kuning = PE"), ("#222222", "Hitam = cadangan")]):
         ax.add_patch(Rectangle((cx + (i % 2) * 0.12, by + 0.06 - (i // 2) * 0.02), 0.012, 0.01, fc=c, ec=INK, lw=0.4))
         ax.text(cx + (i % 2) * 0.12 + 0.016, by + 0.065 - (i // 2) * 0.02, t, fontsize=6.8, va="center")
-    ax.text(cx, by + 0.012, "Label kabel UV di kedua ujung. Armour dijepit di cone gland → PE.", fontsize=6.6, color="#444")
     title_block(ax, "Cable Schedule Rinci & Diagram Routing", "LGU/GLD/CS-BLG/2026-001 · Lembar 2/2")
     return fig
 
@@ -157,7 +153,7 @@ def title_block(ax, judul, nomor, by=0.035):
     tb = 0.66
     ax.add_patch(Rectangle((tb, by - 0.012), 0.322, 0.112, fc="white", ec=INK, lw=1.2))
     rows = [("Proyek", "Gas Leak Detection (GLD) Tahap 2 — Field Test RU VI Balongan"), ("Judul", judul),
-            ("No. gambar", nomor), ("Revisi / tanggal", "0.2 (Draf) · 27 November 2026"),
+            ("No. gambar", nomor), ("Revisi / tanggal", "0.3 (Draf) · 1 Desember 2026"),
             ("Skala", "Tanpa skala (NTS) · A3"), ("Acuan", "Rencana Instalasi RI-BLG · Skenario Instalasi SI-BLG")]
     for i, (k, v) in enumerate(rows):
         yy = by + 0.082 - i * 0.0175

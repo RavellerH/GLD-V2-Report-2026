@@ -1,0 +1,107 @@
+"""Justifikasi pemilihan & keselamatan PSU (Mean Well MDR-60-24 / MDR-60-5) untuk box Ex d GLD RU VI Balongan. Tanpa harga."""
+import os
+
+import docx
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.shared import Inches, Pt, RGBColor
+
+from build_rencana_instalasi_balongan import ASSET, BLUE, bullet, h, note, page_field, para, table
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+OUT = os.path.join(ROOT, "Deliverables", "Instalasi_GLD_RU-VI_Balongan",
+                   "Justifikasi_Keselamatan_PSU_GLD_RU-VI_Balongan.docx")
+DOC_NO = "LGU/GLD/JP-BLG/2026-001"
+REV = "0.1"
+
+
+def build():
+    d = docx.Document()
+    st = d.styles["Normal"]; st.font.name = "Calibri"; st.font.size = Pt(10)
+    s = d.sections[0]
+    s.page_width, s.page_height = Inches(8.27), Inches(11.69)
+    s.left_margin = s.right_margin = Inches(0.7)
+    s.top_margin = Inches(1.15); s.bottom_margin = Inches(0.8); s.header_distance = Inches(0.35)
+    t = s.header.add_table(rows=1, cols=3, width=Inches(6.87)); t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    c0, c1, c2 = t.rows[0].cells
+    for c, w in zip(t.rows[0].cells, [Inches(1.5), Inches(3.87), Inches(1.5)]):
+        c.width = w
+    c0.paragraphs[0].add_run().add_picture(os.path.join(ASSET, "logo_lgu.png"), height=Inches(0.42))
+    p = c1.paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = p.add_run("PT LAPI GANESHA UTAMA"); r.bold = True; r.font.size = Pt(11)
+    p2 = c1.add_paragraph(); p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = p2.add_run("Justifikasi Keselamatan PSU · Instalasi GLD RU VI Balongan"); r.font.size = Pt(8)
+    c2.paragraphs[0].add_run().add_picture(os.path.join(ASSET, "logo_pertamina.png"), height=Inches(0.3))
+    c2.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    fp = s.footer.paragraphs[0]; fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = fp.add_run(f"{DOC_NO} · Rev {REV} · Halaman "); r.font.size = Pt(8); page_field(fp)
+
+    tp = d.add_paragraph(); tp.alignment = WD_ALIGN_PARAGRAPH.CENTER; tp.paragraph_format.space_after = Pt(2)
+    r = tp.add_run("JUSTIFIKASI PEMILIHAN & KESELAMATAN PSU"); r.bold = True; r.font.size = Pt(15)
+    r.font.color.rgb = RGBColor.from_string(BLUE)
+    tp = d.add_paragraph(); tp.alignment = WD_ALIGN_PARAGRAPH.CENTER; tp.paragraph_format.space_after = Pt(10)
+    r = tp.add_run("Catu daya 24 VDC (GLD) dan 5 VDC (Cluster Head) di dalam box Ex d — Field Test RU VI Balongan")
+    r.bold = True; r.font.size = Pt(11)
+
+    h(d, "1. Latar belakang")
+    para(d, "Rapat koordinasi 30 November 2026 menetapkan bahwa PSU tidak dapat ditempatkan di panel safe area. PSU dipasang "
+            "di dalam box explosion-proof (Ex d) bersertifikat di lapangan (dalam battery limit), dicatu 220 VAC dari outlet "
+            "terdekat. 24 VDC untuk GLD dan 5 VDC untuk Cluster Head disediakan oleh dua PSU terpisah. Dokumen ini menjelaskan "
+            "dasar pemilihan PSU dan aspek keselamatannya berdasarkan datasheet resmi pabrikan.")
+
+    h(d, "2. PSU yang dipilih")
+    table(d, ["Fungsi", "Model", "Output", "Beban", "Jumlah"], [
+        ("Catu GLD-01 & GLD-02", "Mean Well MDR-60-24", "24 VDC 2,5 A (60 W)", "2 × ± 8 W ≈ 16 W (≈ 0,67 A)", "1 + 1 cadangan"),
+        ("Catu CH-01", "Mean Well MDR-60-5", "5 VDC 10 A (50 W)", "1 Cluster Head (diukur saat uji lab)", "1"),
+    ], [1.5, 1.45, 1.35, 1.85, 0.7], size=8.6)
+    para(d, "Contoh acuan RU VI (TDK-Lambda DLP240-24-1, 240 W) sudah tidak diproduksi. MDR-60 dipilih karena kapasitasnya "
+            "sesuai beban dan, berbeda dengan seri DIN rail 240 W, memiliki sertifikasi hazardous location (lihat 3a). "
+            "Bodinya ramping (40 mm), sehingga box Ex d yang dibutuhkan lebih kecil.", size=9.5)
+
+    h(d, "3. Justifikasi keselamatan (sumber: datasheet resmi MDR-60-SPEC, 25 Juli 2025)")
+    table(d, ["Aspek", "Data pabrikan", "Arti untuk instalasi"], [
+        ("a. Sertifikasi", "UL508, UL62368-1, TUV BS EN/EN62368-1, EAC TP TC 004; Class I, Div. 2, Group A, B, C, D "
+                           "Hazardous Locations T4",
+         "Disertifikasi untuk area berbahaya Class I Div 2 semua grup gas; suhu permukaan maks. 135 °C (T4). "
+         "Lapisan perlindungan kedua di samping box Ex d."),
+        ("b. Proteksi beban lebih", "105–150 % daya nominal, constant current limiting, pulih otomatis",
+         "Hubung singkat di kabel/GLD tidak merusak PSU dan tidak memicu panas berlebih."),
+        ("c. Proteksi tegangan lebih", "24 V: 31,2–36 V · 5 V: 6,25–7,25 V, output dimatikan",
+         "Kegagalan regulator tidak meneruskan tegangan berlebih ke GLD/CH."),
+        ("d. Isolasi", "I/P–O/P 3 kVAC; I/P–FG 2 kVAC; O/P–FG 0,5 kVAC; resistansi isolasi > 100 MΩ; arus bocor < 1 mA",
+         "Sisi 220 VAC terisolasi galvanis dari sisi DC ke lapangan; terminal FG dihubungkan ke grounding box."),
+        ("e. Suhu kerja", "−20 s/d +70 °C (dengan derating); 20–90 % RH non-condensing",
+         "Beban 24 V hanya ± 27 % dari nominal, jauh di bawah kurva derating walau box terkena panas matahari."),
+        ("f. Panas yang dibuang", "Efisiensi 87 % (24 V), 78 % (5 V)",
+         "Rugi daya 24 V ≈ 2,4 W pada beban 16 W; total panas di dalam box diperkirakan < 5 W."),
+        ("g. EMC", "Emisi EN55032 Class B; imunitas EN61000-6-2 (heavy industry)",
+         "Sesuai lingkungan industri; tidak mengganggu radio LoRa GLD/CH."),
+        ("h. Mekanik & keandalan", "DIN rail TS35; getaran IEC60068-2-6; MTBF 489,9 rb jam (MIL-HDBK-217F)",
+         "Pemasangan rel DIN di dalam box; tahan getaran area proses."),
+    ], [1.3, 2.75, 2.8], size=8.3)
+
+    h(d, "4. Batasan")
+    for t_ in [
+        "MDR-60 bukan perangkat Ex dan tidak bersertifikat ATEX/IECEx. Sertifikasi Class I Div 2 adalah sistem Amerika Utara "
+        "(UL/NEC) dan berlaku untuk perangkat tipe open yang dipasang di enclosure yang sesuai. Perlindungan utama tetap box Ex d "
+        "bersertifikat dengan cable gland dari pabrikan box.",
+        "Klasifikasi area lokasi box mengikuti penetapan RU VI (perlu konfirmasi tertulis).",
+        "Arus inrush cold start 60 A pada 230 VAC: proteksi sisi 220 VAC memakai MCB kurva C (atau fuse slow-blow), bukan kurva B.",
+        "Label sertifikasi pada unit yang diterima dicek dan difoto saat barang datang; nomor file UL diverifikasi bila diminta RU.",
+        "Konsumsi CH-01 dan tegangan di terminal CH diukur saat uji lab; output 5 V dapat disetel 5–6 V untuk mengompensasi "
+        "jatuh tegangan kabel, tanpa melebihi batas input CH.",
+    ]:
+        bullet(d, t_)
+
+    h(d, "5. Lampiran")
+    bullet(d, "Mean Well MDR-60 series — Specification (MDR-60-SPEC, 2025-07-25), sumber: meanwell.com.")
+    note(d, "Kesimpulan: MDR-60-24 dan MDR-60-5 memadai dari sisi kapasitas dan memiliki proteksi listrik serta sertifikasi "
+            "keselamatan industri, termasuk Class I Div 2 T4. Kelayakan pemasangan di battery limit bergantung pada box Ex d "
+            "bersertifikat yang sedang dicari LGU.")
+    d.save(OUT)
+    print("written", OUT)
+
+
+if __name__ == "__main__":
+    build()

@@ -183,6 +183,8 @@ Repo dokumentasi & pelaporan proyek **Gas Leak Detection (GLD) Tahap 2** — sis
 
 - 🆕 **1 Des — RU VI Balongan: box Ex d disuplai LGU, berisi PSU** (dec:236): menggantikan PSU di panel RU VI + JB HLBH31 (dec:234). Panel RU VI kini hanya feeder 220 VAC + MCB; 220 VAC masuk area proses → box wajib rakitan Ex d bersertifikat lengkap dgn PSU, tidak dibuka bertegangan. Rencana rev 0.4, Skenario rev 0.5, Cable Schedule rev 0.3 diperbarui. Pemasok box belum dipilih; RAB lokal A.1 perlu diganti user.
 
+- 📄 **7 Des — SPK resmi diterima (dec:238)**: SPK-002 Field Testing GLD (9 bln, termin 20/30/30/20%) & SPK-001 Assessment/Sertifikasi (10 bln, termin 40/60%), di bawah Kontrak Payung SP-26015. **Nilai kontrak = hasil negosiasi, bukan angka proposal**; nilai & PDF SPK disimpan di Google Drive user (folder proposal GLD), tidak di repo publik.
+
 ## 4. Deliverable utama (`Deliverables/`)
 
 - `Deliverables/Dashboard_GLD_ProjectManagement.html` — dashboard manajemen proyek (biru #2B5FCB + charcoal). Versi cetak `Dashboard_GLD_ProjectManagement_Laporan.html` dibangun dari data dashboard ini via `scripts/build_dashboard_laporan_html.py`.

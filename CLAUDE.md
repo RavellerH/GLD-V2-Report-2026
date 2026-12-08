@@ -185,6 +185,8 @@ Repo dokumentasi & pelaporan proyek **Gas Leak Detection (GLD) Tahap 2** — sis
 
 - 📄 **7 Des — SPK resmi diterima (dec:238)**: SPK-002 Field Testing GLD (9 bln, termin 20/30/30/20%) & SPK-001 Assessment/Sertifikasi (10 bln, termin 40/60%), di bawah Kontrak Payung SP-26015. **Nilai kontrak = hasil negosiasi, bukan angka proposal**; nilai & PDF SPK disimpan di Google Drive user (folder proposal GLD), tidak di repo publik.
 
+- 🆕 **8 Des — RAB sesuai harga SPK dibuat utk Project Control (dec:239)**: Excel Field Testing + Sertifikasi + termin, selisih vs SPK = 0; "1.020" = total personil RAB Sertifikasi. File di Google Drive (folder proposal GLD), tidak di repo publik.
+
 ## 4. Deliverable utama (`Deliverables/`)
 
 - `Deliverables/Dashboard_GLD_ProjectManagement.html` — dashboard manajemen proyek (biru #2B5FCB + charcoal). Versi cetak `Dashboard_GLD_ProjectManagement_Laporan.html` dibangun dari data dashboard ini via `scripts/build_dashboard_laporan_html.py`.

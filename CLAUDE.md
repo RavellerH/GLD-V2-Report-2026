@@ -187,7 +187,7 @@ Repo dokumentasi & pelaporan proyek **Gas Leak Detection (GLD) Tahap 2** — sis
 
 - 🆕 **8 Des — RAB sesuai harga SPK dibuat utk Project Control (dec:239)**: Excel Field Testing + Sertifikasi + termin, selisih vs SPK = 0; "1.020" = total personil RAB Sertifikasi. File di Google Drive (folder proposal GLD), tidak di repo publik.
 
-- 🆕 **9 Des — RU VI Balongan: PC server dipinjamkan LGU dari lab** sampai PC dari IT RU VI datang (dec:240) — pengecualian dari proposal (PC server semula disediakan RU). RAB v6 (Google Drive) punya sheet pengadaan khusus Balongan.
+- 🆕 **9 Des — RU VI Balongan: PC server dipinjamkan LGU dari lab** sampai PC dari IT RU VI datang (dec:240) — pengecualian dari proposal (PC server semula disediakan RU). RAB v6 (Google Drive) punya sheet pengadaan khusus Balongan. Rencana Instalasi Balongan diperbarui ke rev 0.5.
 
 ## 4. Deliverable utama (`Deliverables/`)
 

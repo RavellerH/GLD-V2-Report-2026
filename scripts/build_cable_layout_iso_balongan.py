@@ -112,7 +112,7 @@ def build_layout(ax):
         cable(ax, p3)
     x, y = iso(jb[0] - 9 * U[0] - 4 * V[0], jb[1] - 9 * U[1] - 4 * V[1], 0.3)
     ax.annotate("", (x - 2.5, y - 1.4), (x, y), arrowprops=dict(arrowstyle="-|>", color="#007A94", lw=1.2))
-    ax.text(x - 3, y - 2.6, "W-01 (4 inti, 24 & 5 VDC) ke PANEL RU VI\n(lokasi & rute menunggu konfirmasi, ± 30 m)", fontsize=6.3, color="#007A94", ha="center")
+    ax.text(x - 3, y - 2.6, "W-01 (220 VAC, N2XRY 3×2,5) dari OUTLET terdekat\n(lokasi box & outlet menunggu survei ulang RU VI, ≤ 40 m)", fontsize=6.3, color="#007A94", ha="center")
     # grounding stanchion & JB
     for k, p in (("GLD-01", g1), ("GLD-02", g2), ("CH-01", c1), ("CH-02", c2), ("JB", (jb[0] - .8, jb[1] + .8))):
         line3(ax, [(p[0], p[1], 0), (p[0] + .9, p[1] - .9, 0)], color=GRN, lw=1.0)
@@ -122,7 +122,7 @@ def build_layout(ax):
             ax.plot([x - ww, x + ww], [y - 0.7 - j * 0.22] * 2, color=GRN, lw=0.9)
     # balon & nama
     for n, (k, p, z, dx, dy) in enumerate((("GLD-01", g1, 1.0, -3.2, 2.4), ("GLD-02", g2, 1.0, 2.6, 1.2), ("CH-01", c1, 1.55, 2.6, 1.6),
-                                            ("CH-02", c2, 6.0, 2.4, 1.0), ("JB-01", (jb[0] - .8, jb[1] + .8), 1.3, -1.6, -2.8)), 1):
+                                            ("CH-02", c2, 6.0, 2.4, 1.0), ("BOX-01 (Ex d, PSU)", (jb[0] - .8, jb[1] + .8), 1.3, -1.6, -2.8)), 1):
         balloon(ax, (p[0], p[1], z), n, dx, dy)
         x, y = iso(p[0], p[1], z)
         ax.text(x + dx + (1.0 if dx > 0 else -1.0), y + dy, k, fontsize=6.8, fontweight="bold", ha="left" if dx > 0 else "right", va="center")
@@ -139,7 +139,7 @@ def build_layout(ax):
 
 
 def build_gw(ax):
-    """Detail B: Gateway di tepi atap carport, kabel W-06 dari adaptor di dalam kantor; W-08 router–PC (skematik)."""
+    """Detail B: Gateway di tepi atap shelter produksi DHC, kabel W-06 dari adaptor di dalam shelter; W-08 router–PC (skematik)."""
     ax.set_aspect("equal"); ax.axis("off")
     L, Wd, H, cp = 16.0, 10.0, 3.5, 6.0
     box = [(0, 0), (L, 0), (L, Wd), (0, Wd)]
@@ -151,8 +151,8 @@ def build_gw(ax):
     line3(ax, [(x, y, 4.0) for x, y in cpb + cpb[:1]], color=GRY, lw=0.8)
     for x in (0.3, L / 2, L - 0.3):
         line3(ax, [(x, -cp, 0), (x, -cp, 4.0)], color=GRY, lw=0.7)
-    x, y = iso(L * 0.75, Wd, H); ax.text(x, y + 0.5, "GEDUNG KANTOR", fontsize=6.5, color="#555", ha="center")
-    x, y = iso(0, -cp / 2, 4.0); ax.text(x - 0.5, y, "atap carport ± 4 m", fontsize=6.2, color="#555", ha="right")
+    x, y = iso(L * 0.75, Wd, H); ax.text(x, y + 0.5, "SHELTER PRODUKSI DHC", fontsize=6.5, color="#555", ha="center")
+    x, y = iso(0, -cp / 2, 4.0); ax.text(x - 0.5, y, "atap carport shelter ± 4 m", fontsize=6.2, color="#555", ha="right")
     gw = (L * 0.55, -cp)
     line3(ax, [(gw[0], gw[1], 4.0), (gw[0], gw[1], 4.5)], color=INK, lw=1.6)
     x, y = iso(gw[0], gw[1], 4.6)
@@ -176,7 +176,7 @@ def build_gw(ax):
     x, y = iso(gw[0], gw[1], 4.6); ax.annotate("", (iso(rt[0], rt[1], 0.8)[0] + 0.5, iso(rt[0], rt[1], 0.8)[1] + 0.3), (x - 0.3, y),
                                              arrowprops=dict(arrowstyle="<|-|>", color=CY, lw=0.8, ls=(0, (1, 2))))
     balloon(ax, (gw[0], gw[1], 4.6), 6, 1.6, 1.4)
-    ax.text(x + 2.8, y + 1.4, "GW-01 (siku 0,5 m)", fontsize=6.8, fontweight="bold", va="center")
+    ax.text(x + 2.8, y + 1.4, "GW-01 (dudukan 0,5 m)", fontsize=6.8, fontweight="bold", va="center")
     line3(ax, [(gw[0] + .3, gw[1], 4.0), (gw[0] + .3, gw[1], 0), (gw[0] + 1.3, gw[1] - 1, 0)], color=GRN, lw=1.0)
     ax.autoscale_view()
     # panjang rute = asumsi survei (gedung digambar skematik)
@@ -198,14 +198,14 @@ def sheet1(title_block):
     bg.text(0.03, 0.93, "Proposed cable routing (isometrik, tanpa skala) dari posisi titik 27 Nov 2026 · format mengikuti MoC 15769/RU IV",
             fontsize=8.5, color="#444", va="top")
     a = fig.add_axes([0.03, 0.43, 0.6, 0.48]); r1 = build_layout(a)
-    bg.text(0.035, 0.44, "DETAIL A — Klaster WHB (catu daya 24/5 VDC dari JB-01)", fontsize=8, fontweight="bold")
+    bg.text(0.035, 0.44, "DETAIL A — Klaster WHB (catu daya 24/5 VDC dari box Ex d BOX-01)", fontsize=8, fontweight="bold")
     b = fig.add_axes([0.66, 0.50, 0.31, 0.36]); r2 = build_gw(b)
-    bg.text(0.665, 0.48, "DETAIL B — Gateway & ruang kantor (skematik)", fontsize=8, fontweight="bold")
+    bg.text(0.665, 0.48, "DETAIL B — Gateway & shelter produksi DHC (skematik)", fontsize=8, fontweight="bold")
     bg.add_patch(Rectangle((0.655, 0.47), 0.32, 0.43, fc="none", ec=GRY, lw=0.6, ls="--"))
-    arm = "NYFGbY 4×1,5 mm² (ready stock)"
-    data = [("W-01", "Panel RU VI (PSU 24 V F1 & 5 V F2)", "JB-01", arm + " · 4 inti", 27.0)]
+    arm = "N2XRY 2×2,5 mm² armoured"
+    data = [("W-01", "Outlet 220 VAC terdekat (RU VI)", "BOX-01", "N2XRY 3×2,5 mm² armoured", 36.0)]
     cab = {"W-03": arm, "W-04": arm, "W-05": arm, "W-06": "NYY 2×1,5 mm² UV + conduit", "W-08": "UTP Cat6"}
-    frm = {"W-03": "JB-01", "W-04": "JB-01", "W-05": "JB-01", "W-06": "Adaptor 5 V (kantor, UPS)", "W-08": "Router"}
+    frm = {"W-03": "BOX-01", "W-04": "BOX-01", "W-05": "BOX-01", "W-06": "Adaptor 5 V (shelter, UPS)", "W-08": "Router"}
     for t, k, L in r1 + r2:
         data.append((t, frm[t], k, cab[t], L))
     head = ["No. kabel", "From", "To", "Cable", "Route Length", "Allowance", "Est. Cable Length"]
@@ -232,15 +232,15 @@ def sheet1(title_block):
         y -= rh
     for xx in xs:
         bg.plot([xx, xx], [y0, y], color=INK, lw=0.5)
-    bg.text(x0, y - 0.012, f"Total NYFGbY 4×1,5 mm² (W-01, W-03…W-05) ≈ {tot_arm} m (asumsi) → BoQ dilebihkan: 3 roll × 50 m = 150 m. Grounding E-01…E-05: NYA 1×6 mm² hijau-kuning, 5 × ± 5 m. "
-            "W-01: panjang asumsi (lokasi panel RU VI belum ditentukan).", fontsize=6.8, va="top")
+    bg.text(x0, y - 0.012, f"Total N2XRY 2×2,5 mm² (W-03…W-05) ≈ {tot_arm} m (asumsi) → 2 roll × 50 m. W-01 N2XRY 3×2,5 mm²: asumsi ≤ 40 m → 1 roll 50 m. "
+            "Grounding E-01…E-05: NYA 1×6 mm² hijau-kuning.", fontsize=6.8, va="top")
     notes = ["1. Jalur kabel merupakan proposed cable routing dari posisi titik pada peta (27 Nov 2026); diverifikasi saat survei (HP-1).",
-             "2. Semua kabel daya NYFGbY 4×1,5 mm² (ready stock); JB-01 = terminal box Ex d Helon HLBH31, 4 entry M20; gland Ex d M20 di JB-01 dan GLD.",
+             "2. BOX-01 = box Ex d berisi PSU 24 VDC & 5 VDC (rapat 30 Nov 2026); entry M20 dari pemasok; gland Ex d M20 di BOX-01 dan GLD. Kabel daya N2XRY armoured.",
              "3. Estimasi panjang = rute horizontal mengikuti grid struktur WHB + jalur vertikal + allowance 10 % (min. 2 m) untuk",
              "    terminasi, cable dressing dan toleransi instalasi; dipakai sebagai dasar BoQ.",
              "4. Kabel diklem pada struktur/lantai, atau memakai cable tray/conduit bila diminta RU VI; segregasi dari kabel proses.",
              "5. Routing aktual dapat disesuaikan kondisi lapangan atas verifikasi & persetujuan User/Owner RU VI.",
-             "6. Seluruh tiang logam GLD/CH, JB-01 dan siku Gateway di-bonding ke sistem grounding terdekat (IEC 60079-14)."]
+             "6. Seluruh tiang logam GLD/CH, BOX-01 dan dudukan Gateway di-bonding ke sistem grounding terdekat (IEC 60079-14)."]
     bg.text(0.03, y - 0.04, "KETENTUAN", fontsize=7.6, fontweight="bold")
     for i, t in enumerate(notes):
         bg.text(0.03, y - 0.058 - i * 0.0145, t, fontsize=6.7)
@@ -251,7 +251,7 @@ def sheet1(title_block):
     for i, (c, t, ls) in enumerate(items):
         bg.plot([lx, lx + 0.025], [ly - 0.02 - i * 0.02] * 2, color=c, lw=2.4, ls=ls)
         bg.text(lx + 0.03, ly - 0.02 - i * 0.02, t, fontsize=6.8, va="center")
-    bg.text(lx, ly - 0.13, "Balon: 1 GLD-01 · 2 GLD-02 · 3 CH-01 · 4 CH-02 · 5 JB-01 · 6 GW-01", fontsize=6.6, va="center")
+    bg.text(lx, ly - 0.13, "Balon: 1 GLD-01 · 2 GLD-02 · 3 CH-01 · 4 CH-02 · 5 BOX-01 (Ex d, PSU) · 6 GW-01", fontsize=6.6, va="center")
     title_block(bg, "Layout Cable & Cable Schedule", "LGU/GLD/CS-BLG/2026-001 · Lembar 1/2")
     return fig
 

@@ -13,7 +13,7 @@ ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "Deliverables", "Instalasi_GLD_RU-VI_Balongan",
                    "Justifikasi_Keselamatan_PSU_GLD_RU-VI_Balongan.docx")
 DOC_NO = "LGU/GLD/JP-BLG/2026-001"
-REV = "0.1"
+REV = "0.2"
 
 
 def build():
@@ -98,7 +98,8 @@ def build():
     bullet(d, "Mean Well MDR-60 series — Specification (MDR-60-SPEC, 2025-07-25), sumber: meanwell.com.")
     note(d, "Kesimpulan: MDR-60-24 dan MDR-60-5 memadai dari sisi kapasitas dan memiliki proteksi listrik serta sertifikasi "
             "keselamatan industri, termasuk Class I Div 2 T4. Kelayakan pemasangan di battery limit bergantung pada box Ex d "
-            "bersertifikat yang sedang dicari LGU.")
+            "bersertifikat (350 × 300 × 230 mm, cable entry M20 dibuat pabrikan) yang telah dipesan LGU pada "
+            "7 Desember 2026; sertifikat box dilampirkan saat barang diterima.")
     d.save(OUT)
     print("written", OUT)
 

@@ -189,6 +189,8 @@ Repo dokumentasi & pelaporan proyek **Gas Leak Detection (GLD) Tahap 2** — sis
 
 - 🆕 **9 Des — RU VI Balongan: PC server dipinjamkan LGU dari lab** sampai PC dari IT RU VI datang (dec:240) — pengecualian dari proposal (PC server semula disediakan RU). RAB v6 (Google Drive) punya sheet pengadaan khusus Balongan. Rencana Instalasi Balongan diperbarui ke rev 0.5.
 
+- 🟢 **14 Des — Kurva-S di-rebaseline ke SPK (dec:241): Field Testing 72% vs rencana 79%, Assessment 50% vs rencana 57% (−7 poin masing-masing).** Bobot = RAB harga SPK, personel per bulan, perangkat semua RU siap; paket instalasi dibagi 40% persiapan LGU / 60% di kilang. Scope LGU FT 81% selesai; sisa = pekerjaan di kilang (akses/izin/sertifikat Ex). Riwayat 39→66% dipertahankan; kerja sejak 20 Apr ditandai. Angka 31%/20% versi awal ditolak — jangan dipakai. Excel di Google Drive (bukan repo).
+
 ## 4. Deliverable utama (`Deliverables/`)
 
 - `Deliverables/Dashboard_GLD_ProjectManagement.html` — dashboard manajemen proyek (biru #2B5FCB + charcoal). Versi cetak `Dashboard_GLD_ProjectManagement_Laporan.html` dibangun dari data dashboard ini via `scripts/build_dashboard_laporan_html.py`.

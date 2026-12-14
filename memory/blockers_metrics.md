@@ -3,7 +3,7 @@
 > Ini **satu sumber kebenaran** untuk angka kunci. File lain merujuk ke sini.
 
 ## Status progres TERKINI (di-reassess 17 Nov 2026 — dec:228)
-- **Progres pilot Cilacap: 66%** vs rencana **78%** (per 17 Nov) → **−12 poin**, seluruhnya dari aktivitas lapangan (instalasi/field trial/evaluasi) yg menunggu sertifikat Ex (kesimpulan MoC 15769). Tren: +20 (24 Jul) → +1 (4 Sep) → −3 (17 Sep) → −1 (30 Sep, 61%/62%) → **−12 (17 Nov)**.
+- **Per 14 Des (dec:241, baseline SPK): Field Testing 72% vs rencana 79% (−7); Assessment 50% vs rencana 57% (−7).** Catatan lama: **Progres pilot Cilacap: 66%** vs rencana **78%** (per 17 Nov) → **−12 poin**, seluruhnya dari aktivitas lapangan (instalasi/field trial/evaluasi) yg menunggu sertifikat Ex (kesimpulan MoC 15769). Tren: +20 (24 Jul) → +1 (4 Sep) → −3 (17 Sep) → −1 (30 Sep, 61%/62%) → **−12 (17 Nov)**.
 - Per aktivitas: kick-off 100 · site survey 100 · design 100 · prototype 100 · lab test 95 · AI 90 · integration 95 · HSE/permit prep (sisi LGU) 100 · field installation 0 · field trial 0 · evaluation 0 · roadmap 15 → 795/12. Batas atas sebelum instalasi ≈67%.
 - Proyeksi bersyarat (asumsi sertifikat Ex terbit, instalasi Jan 2027): 68% (31 Des) → 80% (31 Jan) → 92% (28 Feb).
 - **Kurva-S Persiapan Instalasi RU IV (rev 1.1, 17 Nov — dec:231): 48%** (19/40) — LGU & ITB 100% (15/15), Pertamina RU IV 21% (3/14), Vendor 9% (1/11). Sebelumnya 38% (18 Sep & 28 Okt).

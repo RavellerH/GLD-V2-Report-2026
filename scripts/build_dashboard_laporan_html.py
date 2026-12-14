@@ -192,6 +192,14 @@ parts.append(f"""</tbody>
 <thead><tr><th>Tanggal</th><th class="num">Rencana / Baseline</th><th class="num">Aktual</th><th class="num">Proyeksi bersyarat</th><th>Catatan</th></tr></thead>
 <tbody>
 """)
+UPDATES = {  # update by date (titik aktual yang dilaporkan)
+    dt.date(2026, 7, 24): "Rapat LGU–Pertamina: rantai GLD–CH–GW–Server end-to-end, TCN LPG &ge;92%, failover CH",
+    dt.date(2026, 9, 4): "Survey RU IV Cilacap selesai (9–10 Agu), push alarm otomatis teruji, AI on-device",
+    dt.date(2026, 9, 17): "Uji ketahanan RF interferensi, checklist &amp; pembagian persiapan instalasi Cilacap",
+    dt.date(2026, 9, 30): "Desain rinci, prototipe &amp; persiapan HSE/izin 100%",
+    dt.date(2026, 11, 17): "FAT 7/7 + 3 laporan uji lab, MoC 15769/RU IV, survey RU VI Balongan",
+    dt.date(2026, 12, 14): "perangkat, server &amp; gas chamber semua RU siap; persiapan RU VI Balongan; rebaseline SPK-002",
+}
 dates = sorted({x for x, _ in plan} | {x for x, _ in act} | {x for x, _ in fc})
 pmap, amap, fmap = dict(plan), dict(act), dict(fc)
 for day in dates:
@@ -200,13 +208,15 @@ for day in dates:
     fv = f"{fmap[day]}%" if day in fmap and day != TODAY else "&mdash;"
     note = ""
     if day == TODAY:
-        note = f"Hari ini &middot; {GAP:+d} poin"
+        note = f"Hari ini &middot; {GAP:+d} poin &middot; " + UPDATES.get(day, "")
     elif day == dt.date(2026, 6, 1):
         note = "Kick-off"
     elif day == dt.date(2026, 12, 31):
         note = "Target implementasi program"
     elif day == dt.date(2027, 2, 28):
         note = "Akhir program 9 bulan"
+    elif day in UPDATES:
+        note = UPDATES[day]
     elif day in amap and day not in pmap:
         note = "Titik assessment"
     parts.append(f'<tr><td>{tgl(day)}</td><td class="num">{pv}</td><td class="num">{av}</td><td class="num">{fv}</td><td>{note}</td></tr>\n')

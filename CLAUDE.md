@@ -192,6 +192,8 @@ Repo dokumentasi & pelaporan proyek **Gas Leak Detection (GLD) Tahap 2** — sis
 - 🆕 **14 Des — Dokumen Balongan disinkronkan ke pengadaan riil (dec:241)**: box Ex d MAM 350×300×230 (6 lubang M20, dipesan 7 Des) berisi MDR-60-24/MDR-60-5, dicatu outlet 220 VAC via N2XRY 3 inti; output DC N2XRY 2 inti; Gateway di atap carport shelter produksi DHC. Menggantikan detail HDR/NYFGbY/panel RU dari dec:236. Baru: Diagram Lokasi Perangkat rev 0.2 & Spesifikasi PC Server & Jaringan rev 0.2. Terbuka: kode gland Cabtek (20S vs 20S16) menentukan ukuran kabel; ulir entry GLD belum diukur.
 - 🟢 **14 Des — Kurva-S di-rebaseline ke SPK (dec:242): Field Testing 72% vs rencana 79%, Assessment 50% vs rencana 57% (−7 poin masing-masing).** Bobot = RAB harga SPK, personel per bulan, perangkat semua RU siap; paket instalasi dibagi 40% persiapan LGU / 60% di kilang. Scope LGU FT 81% selesai; sisa = pekerjaan di kilang (akses/izin/sertifikat Ex). Riwayat 39→66% dipertahankan; kerja sejak 20 Apr ditandai. Angka 31%/20% versi awal ditolak — jangan dipakai. Excel di Google Drive (bukan repo).
 
+- 🟢 **14 Des — sertifikasi: EMC selesai, RF tunggu laporan Telkom Test House, IP sedang diurus, ATEX tunggu GTS (dec:243)** → Kurva-S Assessment **57% vs rencana 57%**. Grafik Kurva-S kini punya tabel "Update by date".
+
 ## 4. Deliverable utama (`Deliverables/`)
 
 - `Deliverables/Dashboard_GLD_ProjectManagement.html` — dashboard manajemen proyek (biru #2B5FCB + charcoal). Versi cetak `Dashboard_GLD_ProjectManagement_Laporan.html` dibangun dari data dashboard ini via `scripts/build_dashboard_laporan_html.py`.

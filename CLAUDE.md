@@ -181,6 +181,16 @@ Repo dokumentasi & pelaporan proyek **Gas Leak Detection (GLD) Tahap 2** — sis
 
 - 🆕 **25 Nov — paket rapat TÜV SÜD (Teams 26 Nov 14.30 WIB) dibuat** (dec:232): `Paket Meeting TUV SUD 26November2026/` — 01 assembly drawing (ekstrak cert doc rev 3.1), 02 user manual rev 1.0, 03 lembar EN target marking II 2G Ex db IIC T4 Gb −20…+60 °C + status IP66 & ISO 9001. Catatan internal rapat (00_*) disimpan lokal saja, di-.gitignore (repo public). RAB/penawaran Balongan juga tidak di-commit.
 
+- 🆕 **1 Des — RU VI Balongan: box Ex d disuplai LGU, berisi PSU** (dec:236): menggantikan PSU di panel RU VI + JB HLBH31 (dec:234). Panel RU VI kini hanya feeder 220 VAC + MCB; 220 VAC masuk area proses → box wajib rakitan Ex d bersertifikat lengkap dgn PSU, tidak dibuka bertegangan. Rencana rev 0.4, Skenario rev 0.5, Cable Schedule rev 0.3 diperbarui. Pemasok box belum dipilih; RAB lokal A.1 perlu diganti user.
+
+- 📄 **7 Des — SPK resmi diterima (dec:238)**: SPK-002 Field Testing GLD (9 bln, termin 20/30/30/20%) & SPK-001 Assessment/Sertifikasi (10 bln, termin 40/60%), di bawah Kontrak Payung SP-26015. **Nilai kontrak = hasil negosiasi, bukan angka proposal**; nilai & PDF SPK disimpan di Google Drive user (folder proposal GLD), tidak di repo publik.
+
+- 🆕 **8 Des — RAB sesuai harga SPK dibuat utk Project Control (dec:239)**: Excel Field Testing + Sertifikasi + termin, selisih vs SPK = 0; "1.020" = total personil RAB Sertifikasi. File di Google Drive (folder proposal GLD), tidak di repo publik.
+
+- 🆕 **9 Des — RU VI Balongan: PC server dipinjamkan LGU dari lab** sampai PC dari IT RU VI datang (dec:240) — pengecualian dari proposal (PC server semula disediakan RU). RAB v6 (Google Drive) punya sheet pengadaan khusus Balongan. Rencana Instalasi Balongan diperbarui ke rev 0.5.
+
+- 🆕 **14 Des — Dokumen Balongan disinkronkan ke pengadaan riil (dec:241)**: box Ex d MAM 350×300×230 (6 lubang M20, dipesan 7 Des) berisi MDR-60-24/MDR-60-5, dicatu outlet 220 VAC via N2XRY 3 inti; output DC N2XRY 2 inti; Gateway di atap carport shelter produksi DHC. Menggantikan detail HDR/NYFGbY/panel RU dari dec:236. Baru: Diagram Lokasi Perangkat rev 0.2 & Spesifikasi PC Server & Jaringan rev 0.2. Terbuka: kode gland Cabtek (20S vs 20S16) menentukan ukuran kabel; ulir entry GLD belum diukur.
+
 ## 4. Deliverable utama (`Deliverables/`)
 
 - `Deliverables/Dashboard_GLD_ProjectManagement.html` — dashboard manajemen proyek (biru #2B5FCB + charcoal). Versi cetak `Dashboard_GLD_ProjectManagement_Laporan.html` dibangun dari data dashboard ini via `scripts/build_dashboard_laporan_html.py`.

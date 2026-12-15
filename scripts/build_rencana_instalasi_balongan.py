@@ -322,6 +322,18 @@ def label_render(view, pas, out, crop, title, items, legend_loc="lower left", le
             x, y = xy(k)
             ax.text(x + off[0], y + off[1], text, fontsize=8, fontweight="bold", color=col, ha="center", va="center",
                     zorder=11, bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=col, lw=1.2, alpha=0.95))
+        elif kind == "box":
+            _, a, b, text, dx, dy, col, links = it
+            (xa, ya), (xb, yb) = xy(a), xy(b)
+            x, y = (xa + xb) / 2, (ya + yb) / 2
+            for k in links:
+                xk, yk = xy(k)
+                ax.plot([x, xk], [y, yk], color="#C62828", lw=1.4, ls=(0, (4, 3)), zorder=8)
+            ax.plot([x], [y], marker="s", ms=13, mfc="#C62828", mec="white", mew=1.5, zorder=12)
+            ax.annotate(text, (x, y), xytext=(x + dx, y + dy), fontsize=8.6, fontweight="bold", color="white",
+                        ha="center", va="center", zorder=12,
+                        arrowprops=dict(arrowstyle="-|>", color=col, lw=1.5, shrinkA=0, shrinkB=6),
+                        bbox=dict(boxstyle="round,pad=0.35", fc=col, ec="white", lw=0.8, alpha=0.95))
         elif kind == "dim":
             _, a, b, text, off = it
             (x1, y1), (x2, y2) = xy(a), xy(b)
@@ -338,7 +350,8 @@ def label_render(view, pas, out, crop, title, items, legend_loc="lower left", le
                            Line2D([], [], color="#FF8A00", marker="s", ls="", ms=10, mec="k", label="GLD"),
                            Line2D([], [], color="#9B4DFF", marker="s", ls="", ms=10, mec="k", label="Cluster Head"),
                            Line2D([], [], color="#19D3B0", marker="s", ls="", ms=10, mec="k", label="Gateway"),
-                           Line2D([], [], color="#6E737A", marker="s", ls="", ms=10, mec="k", label="Struktur baja")],
+                           Line2D([], [], color="#6E737A", marker="s", ls="", ms=10, mec="k", label="Struktur baja"),
+                           Line2D([], [], color="#C62828", marker="s", ls=(0, (4, 3)), ms=10, mec="white", label="Box Ex d & kabel daya")],
                   loc=legend_loc, fontsize=8.2, framealpha=0.92)
     ax.set_title(title, fontsize=11.5, fontweight="bold", color="#262321", loc="left")
     fig.savefig(out, dpi=170, bbox_inches="tight")
@@ -468,16 +481,18 @@ def build():
     ], legend=False)
     label_render("whb", "wide", D3B, (0, 120, 2200, 1250), "C. Klaster WHB — posisi GLD, Cluster Head, dan relay LoRa", [
         ("lab", "GLD-01", "GLD-01 · 24 VDC, di bawah struktur", -420, 90, G_),
-        ("lab", "GLD-02", "GLD-02 · 24 VDC, di bawah struktur", 120, 300, G_),
+        ("lab", "GLD-02", "GLD-02 · 24 VDC, di bawah struktur", -60, 300, G_),
         ("lab", "CH-01", "CH-01 · 5 VDC, di bawah struktur", 300, 90, P_),
         ("lab", "STRUCT", "Struktur WHB (kolom beton, girder, deck)", -60, -170, B_),
         ("tag", "LORA:CH-01>CH-02", "LoRa ± 37 m ke CH-02", "#0077E6"),
         ("dim", "CH-01:base", "CH-01:top", "± 1,5 m", 70),
+        ("box", "GLD-01:base", "GLD-02:base", "Box Ex d (PSU 24/5 VDC) · rencana di tengah GLD-01 & GLD-02;\nposisi final menunggu survei ulang outlet 220 VAC RU VI",
+         -520, 210, "#C62828", ["GLD-01:gland", "GLD-02:gland", "CH-01:base"]),
     ], legend_loc="lower right")
     label_render("gld", "detail", D3C, (0, 120, 2200, 1400), "D. Detail mounting GLD (skala nyata)", [
         ("lab", "GLD-02", "GLD-02 · casing mesh sensor di depan, antena di atas", 420, -200, G_),
         ("lab", "GLD-02:gland", "Cable gland Ex d M20 × 1,5", 420, 40, "#8D6E00"),
-        ("lab", "GLD-02:base", "Pelat dasar 240 × 240 × 10 mm + anchor, dicor", 420, 120, B_),
+        ("lab", "GLD-02:base", "Tiang 2\" (indikasi disediakan RU VI)", 420, 120, B_),
         ("dim", "GLD-02:base", "GLD-02:top", "1,0 m", -110),
     ], legend=False)
     label_render("gw", "detail", D3D, (300, 0, 2200, 1350), "E. Detail Gateway di tepi atap shelter produksi DHC (skala nyata)", [
@@ -566,7 +581,7 @@ def build():
     figure(d, D3A, "Gambar 3. Gambaran lokasi: klaster WHB dan Gateway di tepi atap shelter produksi DHC.", Inches(6.85))
     figure(d, D3S, "Gambar 4. Posisi GLD-01/02 dan CH-01 di lantai dasar bawah struktur WHB, CH-02 di luar struktur. "
                    "Bentuk bangunan dari foto survei; tinggi dan dimensi adalah estimasi visual.", Inches(6.85))
-    figure(d, D3B, "Gambar 5. Klaster WHB: GLD-01/02 (stanchion 1 m) dan CH-01 (± 1,5 m) di lantai dasar bawah struktur WHB (kolom beton, girder, deck digambar transparan); "
+    figure(d, D3B, "Gambar 5. Klaster WHB: GLD-01/02 (tiang 1 m) dan CH-01 (± 1,5 m) di lantai dasar bawah struktur WHB, dengan rencana lokasi box Ex d (kotak merah) di tengah GLD-01 & GLD-02 (kolom beton, girder, deck digambar transparan); "
                    "link LoRa ke CH-02 (tiang 6 m, lihat Gambar 4) yang merelay data ke Gateway.", Inches(6.85))
     figure(d, D3C, "Gambar 6. Detail GLD di stanchion 1 m dengan pelat U-bolt.", Inches(6.85))
     figure(d, D3D, "Gambar 7. Detail Gateway di tepi atap carport shelter produksi DHC (± 4 m): dudukan ± 0,5 m, GW di atas dudukan dan antena di atas GW. Bentuk dudukan pada render ilustratif; desain akhir pipa besi galvanis bentuk L.", Inches(6.85))

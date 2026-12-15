@@ -541,8 +541,8 @@ const PLJ = path.resolve(__dirname, "..", "Deliverables", "Instalasi_GLD_RU-III_
 (function chamber() {
   const s = slideLight();
   heading(s, "5 · Gas target", "Gas disesuaikan dengan RU III — dataset diambil di lokasi");
-  s.addImage({ path: ASSET("chamber_photos/chamber_setup_lengkap.jpeg"), x: M, y: 1.65, w: 3.9, h: 3.9 * 639 / 573 });
-  s.addText("Gas test chamber portable dengan unit GLD terpasang (siap dibawa).", { x: M, y: 1.65 + 3.9 * 639 / 573 + 0.06, w: 3.9, h: 0.35, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 10, italic: true, color: MUTED });
+  s.addImage({ path: ASSET("chamber_3d/chamber_3d_render.png"), x: M, y: 1.65, w: 3.9, h: 3.9 * 540 / 570 });
+  s.addText("Desain 3D gas test chamber portable: tabung gas, regulator, chamber transparan dengan unit GLD, kipas sirkulasi, dan kotak kontrol.", { x: M, y: 1.65 + 3.9 * 540 / 570 + 0.06, w: 3.9, h: 0.6, isTextBox: true, margin: 0, fontFace: FONT, fontSize: 10, italic: true, color: MUTED });
   const steps = [
     ["Chamber dibawa ke kilang", "Ditempatkan di kantor kilang (bukan area proses)."],
     ["Pengambilan dataset", "Sampel gas sesuai kebutuhan RU III dialirkan ke GLD di chamber."],

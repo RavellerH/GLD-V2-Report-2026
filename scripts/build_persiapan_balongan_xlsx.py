@@ -24,18 +24,18 @@ NON_TEKNIS = {"B.3", "B.8", "B.9", "C.1", "C.2", "C.3", "C.4", "D.1", "D.2", "D.
 SECTIONS = [
     ("A. PERANGKAT GLD (DISIAPKAN & DIBAWA LGU)", [
         ("Gas Leak Detector (GLD-01, GLD-02)", "24 VDC, tanpa baterai; firmware dgn temperature cut-off & fan hanya saat sampling", 2, "unit", "LGU", S_NO, ""),
-        ("Cluster Head CH-01", "Catu 5 VDC dari box Ex d (di bawah struktur WHB)", 1, "unit", "LGU", S_NO, ""),
+        ("Cluster Head CH-01", "Catu 5 VDC dari box Ex e (di bawah struktur WHB)", 1, "unit", "LGU", S_NO, ""),
         ("Cluster Head CH-02 + panel surya 10 Wp", "Di luar struktur, panel surya ± 2,5 m di bawah unit CH", 1, "set", "LGU", S_NO, "Panel surya belum dibeli"),
         ("Gateway + adaptor 5 VDC + antena", "Di tepi atap carport kantor; adaptor di dalam kantor", 1, "set", "LGU", S_NO, ""),
         ("Router Wi-Fi 2,4 GHz", "Jaringan lokal Gateway → PC server", 1, "unit", "LGU", S_NO, ""),
         ("PC server (pinjaman lab LGU)", "Sementara sampai PC dari IT RU VI datang; aplikasi, broker MQTT & database terpasang", 1, "unit", "LGU", S_NO, "Arahan 8 Des"),
         ("Kelengkapan PC server", "Monitor, keyboard, mouse, kabel LAN Cat6 patch, stop kontak", 1, "set", "LGU", S_CONF, "Monitor perlu dipastikan (RU VI / LGU)"),
     ]),
-    ("B. BOX Ex d BERISI PSU (DISUPLAI LGU)", [
-        ("Box panel explosion-proof Ex d", "350×300×230 mm, brand MAM, entry M20 dibuat penjual", 1, "unit", "LGU", S_BDG, "Di ekspedisi Pasteur, perlu diambil; pelunasan menunggu approval RAB"),
-        ("Cable gland Ex d M20 armoured", "Paket dari penjual box (5 pcs)", 5, "pcs", "LGU", S_BDG, "Cek rentang bore vs OD kabel"),
-        ("Cable gland Ex d M20 armoured — tambahan", "Untuk GLD-01/02, CH-01 & cadangan (total kebutuhan 8)", 3, "pcs", "LGU", S_NO, "Pastikan ukuran ulir entry casing GLD"),
-        ("Stopping plug Ex d M20", "Penutup entry cadangan box", 1, "pcs", "LGU", S_BDG, ""),
+    ("B. BOX Ex e BERISI PSU (DISUPLAI LGU)", [
+        ("Box panel explosion-proof Ex eb (MAM MAMJB04)", "350×300×230 mm, brand MAM, entry M20 dibuat penjual", 1, "unit", "LGU", S_BDG, "Di ekspedisi Pasteur, perlu diambil; pelunasan menunggu approval RAB"),
+        ("Cable gland Ex e M20 armoured", "Paket dari penjual box (5 pcs)", 5, "pcs", "LGU", S_BDG, "Cek rentang bore vs OD kabel"),
+        ("Cable gland Ex e M20 armoured — tambahan", "Untuk GLD-01/02, CH-01 & cadangan (total kebutuhan 8)", 3, "pcs", "LGU", S_NO, "Pastikan ukuran ulir entry casing GLD"),
+        ("Stopping plug Ex e M20", "Penutup entry cadangan box", 1, "pcs", "LGU", S_BDG, ""),
         ("PSU 24 VDC Mean Well MDR-60-24", "1 terpasang + 1 cadangan", 2, "unit", "LGU", S_DONE, "Sudah dibeli 2 Des"),
         ("PSU 5 VDC Mean Well MDR-60-5", "Untuk CH-01", 1, "unit", "LGU", S_DONE, "Sudah dibeli 2 Des"),
         ("MCB 2P C6A + rel DIN", "Proteksi input 220 VAC di dalam box", 1, "set", "LGU", S_DONE, "Sudah dibeli"),
@@ -44,7 +44,7 @@ SECTIONS = [
         ("Perakitan PSU di dalam box + uji bench", "Rakit di Bandung, uji tegangan output & beban sebelum dikirim", 1, "lot", "LGU", S_NO, "Setelah box & terminal tersedia"),
     ]),
     ("C. KABEL & JALUR KABEL", [
-        ("Kabel 220 VAC armoured 3×2,5 mm²", "XLPE/SWA 0,6/1 kV FR; outlet/panel RU VI → box Ex d", 1, "roll 50 m", "LGU", S_NO, "Panjang final setelah lokasi outlet dipastikan"),
+        ("Kabel 220 VAC armoured 3×2,5 mm²", "XLPE/SWA 0,6/1 kV FR; outlet/panel RU VI → box Ex e", 1, "roll 50 m", "LGU", S_NO, "Panjang final setelah lokasi outlet dipastikan"),
         ("Kabel DC armoured 2×2,5 mm²", "XLPE/SWA 0,6/1 kV FR; box → GLD-01, GLD-02, CH-01", 2, "roll 50 m", "LGU", S_NO, "Cek OD terhadap gland"),
         ("Kabel daya Gateway 2C 1,5 mm² outdoor", "Adaptor di kantor → Gateway di atap", 1, "roll 50 m", "LGU", S_NO, ""),
         ("Conduit & klem jalur kabel Gateway", "Tahan UV, sealant tembusan dinding", 1, "lot", "LGU", S_NO, ""),
@@ -81,19 +81,19 @@ SECTIONS = [
         ("JSA / permohonan izin kerja (PTW)", "Sesuai format RU VI", 1, "set", "LGU + RU VI", S_NO, ""),
         ("Daftar personel & dokumen masuk kilang", "Nama, KTP, surat tugas, MCU/induksi HSE bila disyaratkan", 1, "set", "LGU", S_NO, ""),
         ("Form berita acara instalasi & commissioning", "Termasuk checklist C-1…C-8", 1, "set", "LGU", S_NO, ""),
-        ("Datasheet box Ex d, gland, PSU", "Untuk HSE/Reliability RU VI", 1, "set", "LGU", S_NO, "Minta sertifikat box ke penjual"),
+        ("Datasheet box Ex e, gland, PSU", "Untuk HSE/Reliability RU VI", 1, "set", "LGU", S_NO, "Minta sertifikat box ke penjual"),
     ]),
     ("I. KONFIRMASI KE RU VI SEBELUM BERANGKAT", [
         ("Tanggal mobilisasi & PIC lapangan RU VI", "", 1, "—", "RU VI", S_CONF, ""),
         ("Izin kerja (PTW) & persetujuan HSE titik GLD", "Area risiko rendah selama sertifikat Ex belum terbit", 1, "—", "RU VI", S_CONF, ""),
-        ("Sumber 220 VAC + MCB (disarankan RCD 30 mA)", "Feeder ke box Ex d; lokasi outlet/panel & jaraknya", 1, "—", "RU VI", S_CONF, ""),
-        ("Persetujuan 220 VAC masuk area proses via box Ex d", "", 1, "—", "RU VI", S_CONF, ""),
+        ("Sumber 220 VAC + MCB (disarankan RCD 30 mA)", "Feeder ke box Ex e; lokasi outlet/panel & jaraknya", 1, "—", "RU VI", S_CONF, ""),
+        ("Persetujuan 220 VAC masuk area proses via box Ex e", "", 1, "—", "RU VI", S_CONF, ""),
         ("Pelaksana instalasi & stanchion", "Pengecoran/anchor, izin bor lantai beton", 1, "—", "RU VI", S_CONF, ""),
         ("Akses atap kantor & jalur kabel Gateway", "", 1, "—", "RU VI", S_CONF, ""),
         ("Lokasi PC server, stop kontak/UPS & izin PC pinjaman", "Termasuk jaringan intranet bila dashboard dibuka dari kantor", 1, "—", "RU VI", S_CONF, ""),
     ]),
     ("J. LOGISTIK & ADMINISTRASI", [
-        ("Pelunasan box Ex d (50%)", "Menunggu approval RAB Project Control", 1, "—", "LGU", S_PROG, ""),
+        ("Pelunasan box Ex e (50%)", "Menunggu approval RAB Project Control", 1, "—", "LGU", S_PROG, ""),
         ("Pengambilan box di ekspedisi", "Ekspedisi Pasteur, Bandung", 1, "—", "LGU", S_NO, ""),
         ("Pengadaan material sisa (gland tambahan, kabel, terminal, bracket, aksesoris)", "Sesuai RAB material 4 Des", 1, "lot", "LGU", S_NO, ""),
         ("Pengiriman barang Bandung → Balongan", "Ekspedisi darat + packing", 1, "lot", "LGU", S_NO, ""),
@@ -119,7 +119,7 @@ def build():
     ws["A1"] = "DAFTAR PERSIAPAN INSTALASI GLD — RU VI BALONGAN"
     ws["A1"].font = F(size=13, bold=True); ws["A1"].alignment = Alignment(horizontal="center")
     ws.merge_cells(start_row=2, start_column=1, end_row=2, end_column=N)
-    ws["A2"] = ("Status per 9 Desember 2026. Lingkup: 2 GLD, CH-01 (5 VDC), CH-02 (panel surya), 1 Gateway, box Ex d berisi PSU, "
+    ws["A2"] = ("Status per 9 Desember 2026. Lingkup: 2 GLD, CH-01 (5 VDC), CH-02 (panel surya), 1 Gateway, box Ex e berisi PSU, "
                 "PC server pinjaman LGU. Acuan: Rencana Instalasi rev 0.5 & penawaran material 4 Des 2026. Kolom PIC (Teknis/Non-teknis) dan Status dapat dipilih dari daftar.")
     ws["A2"].font = F(size=8, italic=True); ws["A2"].alignment = Alignment(horizontal="center", wrap_text=True)
     ws.row_dimensions[2].height = 26

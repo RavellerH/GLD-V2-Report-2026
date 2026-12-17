@@ -14,8 +14,8 @@ import build_rencana_instalasi_balongan as R
 
 OUT = os.path.join(R.ROOT, "Deliverables", "Instalasi_GLD_RU-VI_Balongan", "Skenario_Instalasi_GLD_RU-VI_Balongan.docx")
 DOC_NO = "LGU/GLD/SI-BLG/2026-001"
-REV = "0.5 (Draf)"
-TANGGAL = "8 Desember 2026"
+REV = "0.6 (Draf)"
+TANGGAL = "16 Desember 2026"
 
 
 def header(d):
@@ -54,7 +54,7 @@ def build():
         ("Nomor dokumen", DOC_NO), ("Revisi", REV), ("Tanggal", TANGGAL),
         ("Lokasi", "RU VI Balongan, Indramayu — lantai dasar struktur WHB, area terbuka di sisi WHB, atap carport shelter produksi DHC"),
         ("Lingkup", "2 GLD (24 VDC), CH-01 (5 VDC, bawah struktur), CH-02 (panel surya, tiang 6 m), 1 Gateway (tepi atap shelter produksi DHC), "
-                    "1 box Ex d berisi PSU 24 VDC & 5 VDC di lapangan (dalam battery limit)"),
+                    "1 box Ex e berisi PSU 24 VDC & 5 VDC di lapangan (dalam battery limit)"),
         ("Acuan", "Rencana Instalasi GLD RU VI Balongan (LGU/GLD/RI-BLG/2026-001); daftar material/BoQ instalasi; "
                   "notulensi site survey 17 Nov 2026; rapat koordinasi 30 Nov 2026"),
     ], [1.6, 5.25])
@@ -67,14 +67,14 @@ def build():
     note(d, "Batasan keselamatan: GLD belum bersertifikat Ex. GLD hanya dipasang di titik yang disetujui HSE RU VI sebagai area "
             "risiko rendah (lantai dasar WHB, di bawah pipa gas kuning), tanpa baterai, catu 24 VDC saja. Seluruh pekerjaan "
             "mengikuti izin kerja (PTW) RU VI; pekerjaan panas, ketinggian dan kelistrikan memakai izin masing-masing.")
-    figure(d, R.PLAN, "Gambar 1. Titik instalasi: GLD-01/02 & box Ex d (lantai dasar WHB), CH-01 (bawah struktur), CH-02 (tiang 6 m), "
+    figure(d, R.PLAN, "Gambar 1. Titik instalasi: GLD-01/02 & box Ex e (lantai dasar WHB), CH-01 (bawah struktur), CH-02 (tiang 6 m), "
                       "GW-01 (tepi atap shelter produksi DHC).", Inches(6.6))
 
     h(d, "2. Tim dan peran di lapangan")
     table(d, ["Peran", "Jumlah", "Tugas utama"], [
         ("Supervisor LGU (pimpinan teknis)", "1", "Koordinasi dengan RU VI, toolbox meeting, QA tiap hold point, berita acara"),
         ("Engineer LGU (elektronik/IoT)", "1", "Terminasi di unit GLD/CH/GW, energize, konfigurasi, uji LoRa & server, commissioning"),
-        ("Teknisi pelaksana", "2", "Pemasangan tiang, bracket, box Ex d, gland, penarikan & terminasi kabel, grounding"),
+        ("Teknisi pelaksana", "2", "Pemasangan tiang, bracket, box Ex e, gland, penarikan & terminasi kabel, grounding"),
         ("Helper", "2", "Angkut material, bantu pemasangan, kebersihan area kerja"),
         ("Pendamping RU VI (operasi/HSE/listrik)", "sesuai PTW", "Penerbit izin kerja, gas test, LOTO sumber 220 VAC, sambungan ke outlet, saksi uji & serah terima"),
     ], [2.3, 0.8, 3.75])
@@ -83,28 +83,28 @@ def build():
 
     h(d, "3. Persiapan sebelum mobilisasi (H-30 s/d H-1)")
     table(d, ["Waktu", "Kegiatan", "Keluaran", "PIC"], [
-        ("H-30", "Survei ulang RU VI: lokasi box Ex d & outlet 220 VAC, rute cable tray; konfirmasi titik & jalur data GW–PC server", "Rencana instalasi final disetujui RU VI", "LGU + RU VI"),
-        ("H-30", "Box Ex d dengan cable entry dari pemasok (dipesan 7 Des 2026, indent ± 1–2 minggu)", "Box tiba di lab LGU", "LGU"),
+        ("H-30", "Survei ulang RU VI: lokasi box Ex e & outlet 220 VAC, rute cable tray; konfirmasi titik & jalur data GW–PC server", "Rencana instalasi final disetujui RU VI", "LGU + RU VI"),
+        ("H-30", "Box Ex e MAM MAMJB04 (6 entry M20 dari pemasok) dirakit dengan PSU & MCB, uji bertegangan di workshop LGU — selesai", "BOX-01 siap kirim; persetujuan deviasi Ex eb dari HSE RU VI", "LGU"),
         ("H-10", "Material lain ready stock (PSU, kabel, gland, MCB, fuse); fabrikasi pelat U-bolt, bracket CH, dudukan GW di bengkel 3–5 hari; rakit PSU di dalam box & uji di lab", "Material lengkap; box teruji", "LGU"),
         ("H-21", "Pengajuan PTW, JSA, daftar personil & alat, sertifikat kompetensi (ketinggian, listrik)", "Draf izin kerja", "Pelaksana + RU VI"),
         ("H-14", "Uji fungsi perangkat di workshop: GLD, CH, GW, server — konfigurasi ID & kanal LoRa, burn-in 48 jam", "Perangkat siap pasang, log uji", "LGU"),
-        ("H-7", "Pre-assembly: GLD ke pelat U-bolt, CH ke bracket, gland terpasang di entry box Ex d; label kabel & titik", "Pekerjaan lapangan lebih singkat", "LGU + pelaksana"),
+        ("H-7", "Pre-assembly: GLD ke pelat U-bolt, CH ke bracket, gland terpasang di entry box Ex e; label kabel & titik", "Pekerjaan lapangan lebih singkat", "LGU + pelaksana"),
         ("H-3", "Packing & pengiriman ke RU VI; cek kelengkapan per titik (checklist Lampiran A)", "Material tiba di lokasi", "Pelaksana"),
         ("H-1", "Safety induction RU VI, pengecekan alat kerja, briefing tim", "Tim siap masuk area", "Semua"),
     ], [0.55, 3.3, 1.75, 1.25], size=8.4)
 
     h(d, "4. Urutan kerja di lapangan (7 hari kerja)")
     table(d, ["Hari", "Lokasi", "Kegiatan", "Hold point / cek QA"], [
-        ("H1", "Semua titik", "Toolbox meeting, PTW aktif, gas test area. Verifikasi dan marking titik GLD-01, GLD-02, box Ex d, CH-01, CH-02, GW-01; "
+        ("H1", "Semua titik", "Toolbox meeting, PTW aktif, gas test area. Verifikasi dan marking titik GLD-01, GLD-02, box Ex e, CH-01, CH-02, GW-01; "
                               "ukur ulang rute kabel outlet→box→GLD/CH; cek outlet 220 VAC & jalur cable tray; cek utilitas di bawah lantai",
          "HP-1: titik & rute disetujui RU VI/HSE; panjang kabel aktual dicatat"),
-        ("H2", "Lantai dasar WHB, sisi WHB", "Pasang tiang 2\" GLD-01/02 (1 m), CH-01 (1,5 m) dan CH-02 (6 m) sesuai metode yang disetujui RU VI; pasang box Ex d di lokasi hasil survei ulang",
+        ("H2", "Lantai dasar WHB, sisi WHB", "Pasang tiang 2\" GLD-01/02 (1 m), CH-01 (1,5 m) dan CH-02 (6 m) sesuai metode yang disetujui RU VI; pasang box Ex e di lokasi hasil survei ulang",
          "Tiang tegak lurus (waterpass) & kokoh; box terpasang dengan entry menghadap ke bawah"),
         ("H3", "Atap shelter produksi DHC, outlet 220 VAC", "Pasang dudukan pipa besi L ± 0,5 m di tepi atap carport shelter (kerja ketinggian ± 4 m); conduit & kabel NYY GW ke adaptor di dalam shelter. "
-                                                   "Tarik kabel 220 VAC 3×2,5 mm² outlet → box Ex d via cable tray (LOTO); sambungan di sisi outlet oleh electrician RU VI",
+                                                   "Tarik kabel 220 VAC 3×2,5 mm² outlet → box Ex e via cable tray (LOTO); sambungan di sisi outlet oleh electrician RU VI",
          "HP-2: sambungan outlet diperiksa listrik RU VI sebelum LOTO dilepas; dudukan GW kencang & kedap air"),
-        ("H4", "Box Ex d → GLD/CH-01", "Tarik kabel armoured 2×2,5 mm² box→GLD-01, box→GLD-02, box→CH-01; klem kabel di struktur; "
-                                         "pasang & kencangkan cable gland Ex d; terminasi di box; grounding box & tiang",
+        ("H4", "Box Ex e → GLD/CH-01", "Tarik kabel armoured 2×2,5 mm² box→GLD-01, box→GLD-02, box→CH-01; klem kabel di struktur; "
+                                         "pasang & kencangkan cable gland Ex e; terminasi di box; grounding box & tiang",
          "HP-3: uji kontinuitas, polaritas & isolasi (megger 500 V) tiap jalur SEBELUM energize; semua entry box terisi gland/plug"),
         ("H5", "Semua titik", "Mount GLD-01/02 ke tiang, CH-01 ke bracket, CH-02 + 1 panel surya di tiang 6 m (kerja ketinggian), GW + antena di dudukan. "
                               "Energize bertahap sesuai bagian 5; terminasi & konfigurasi unit oleh LGU sesuai bagian 6",
@@ -131,14 +131,14 @@ def build():
         ("6", "GLD-01, GLD-02", "Data normal masuk dashboard lewat CH-01; nulling 8/8 selesai; alarm uji tampil di server"),
     ], [0.65, 1.3, 4.9], size=8.6)
     figure(d, os.path.join(R.RB, "skenario_S2_jaringan.png"), "Gambar S-2. Diagram jaringan dan alur data: GLD → CH-01 → CH-02 → GW-01 (LoRa) → router (Wi-Fi) → PC server (LAN).", Inches(6.6))
-    figure(d, os.path.join(R.RB, "skenario_S1_satu_garis.png"), "Gambar S-1. Diagram satu garis catu daya: outlet 220 VAC → box Ex d (MCB, PSU 24 VDC & 5 VDC, fuse) → GLD-01, GLD-02, CH-01.", Inches(6.6))
+    figure(d, os.path.join(R.RB, "skenario_S1_satu_garis.png"), "Gambar S-1. Diagram satu garis catu daya: outlet 220 VAC → box Ex e (MCB, PSU 24 VDC & 5 VDC, fuse) → GLD-01, GLD-02, CH-01.", Inches(6.6))
     figure(d, os.path.join(R.RB, "skenario_S8_cable_layout.png"), "Gambar S-8. Layout cable (isometrik) dan cable schedule format MoC — lembar 1/2 gambar LGU/GLD/CS-BLG/2026-001 (A3: Cable_Schedule_GLD_RU-VI_Balongan.pdf).", Inches(6.85))
     figure(d, os.path.join(R.RB, "skenario_S8_cable_schedule.png"), "Gambar S-9. Cable schedule rinci (jenis kabel, inti, gland asal/tujuan) dan diagram routing — lembar 2/2.", Inches(6.85))
-    figure(d, os.path.join(R.RB, "skenario_S7_jb.png"), "Gambar S-7. Tata letak box Ex d (PSU) dan entry kabel.", Inches(5.6))
-    para(d, "Urutan energize daya di lapangan (outlet → box Ex d): HP-3 lulus → semua fuse output dilepas → lepas LOTO di hadapan "
+    figure(d, os.path.join(R.RB, "skenario_S7_jb.png"), "Gambar S-7. Tata letak box Ex e (PSU) dan entry kabel.", Inches(5.6))
+    para(d, "Urutan energize daya di lapangan (outlet → box Ex e): HP-3 lulus → semua fuse output dilepas → lepas LOTO di hadapan "
             "petugas listrik RU VI → MCB box dinyalakan, tegangan PSU 24 VDC & 5 VDC diukur tanpa beban → unit disambungkan satu per satu "
             "(CH-01 dulu, lalu GLD-01, GLD-02): fuse unit dipasang dan tegangan diukur di terminal box & unit sebelum lanjut ke unit "
-            "berikutnya (fuse 3 A CH-01, 2 A per GLD; lihat Gambar S-1). Tutup box Ex d dikencangkan penuh sebelum box dibiarkan bertegangan.", size=9.5)
+            "berikutnya (fuse 3 A CH-01, 2 A per GLD; lihat Gambar S-1). Tutup box Ex e dikencangkan penuh sebelum box dibiarkan bertegangan.", size=9.5)
 
     def proc(title, intro, rows, fig=None, cap=None, w=6.6):
         h(d, title, 2)
@@ -150,7 +150,7 @@ def build():
 
     h(d, "6. Prosedur instalasi per perangkat")
     proc("6.1 GLD-01 dan GLD-02 (lantai dasar WHB, di bawah pipa gas kuning)",
-         "Casing yang dipakai: tipe mesh sensor di depan (tutup depan bermesh); tipe mesh di bawah belum disetujui dan tidak dipakai. Dilakukan identik untuk kedua unit. Box Ex d direncanakan di dekat GLD-01 dan GLD-02 (± 22 m antar-GLD); kabel box → masing-masing GLD ± 16 m (asumsi).", [
+         "Casing yang dipakai: tipe mesh sensor di depan (tutup depan bermesh); tipe mesh di bawah belum disetujui dan tidak dipakai. Dilakukan identik untuk kedua unit. Box Ex e direncanakan di dekat GLD-01 dan GLD-02 (± 22 m antar-GLD); kabel box → masing-masing GLD ± 16 m (asumsi).", [
         ("1", "Persiapan di workshop", "Unit lolos uji fungsi & burn-in; catat nomor seri, versi firmware & model, ID perangkat, kanal LoRa "
                                        "(920–921 MHz) dan CH tujuan (CH-01); pre-assembly unit ke pelat U-bolt SS304; lindungi mesh depan saat transport", "LGU"),
         ("2", "Pemeriksaan kedatangan", "Casing, mesh sensor, antena, alarm lokal dan gland tidak rusak; kelengkapan sesuai Lampiran A; foto dokumentasi", "LGU"),
@@ -158,7 +158,7 @@ def build():
         ("4", "Pasang tiang 1 m", "Tiang 2\" (indikasi disediakan RU VI) dipasang sesuai metode yang disetujui RU VI; tegak lurus (waterpass); grounding tiang", "Pelaksana"),
         ("5", "Pasang unit", "Pelat U-bolt diklem ke tiang (U-bolt M10 dikencangkan merata); mesh sensor di tutup depan menghadap keluar (ke area pantau, menjauhi tiang), tidak tertutup; "
                              "antena tegak, tidak terhalang struktur logam", "Pelaksana, QA LGU"),
-        ("6", "Kabel & gland", "Kabel armoured 2×2,5 mm² box → GLD ditarik dan diklem; gland Ex d M20 di sisi GLD & box, armour dijepit di cone gland; drip loop sebelum masuk unit", "Pelaksana"),
+        ("6", "Kabel & gland", "Kabel armoured 2×2,5 mm² box → GLD ditarik dan diklem; gland Ex e M20 di sisi GLD & box, armour dijepit di cone gland; drip loop sebelum masuk unit", "Pelaksana"),
         ("7", "Terminasi di unit", "Konduktor L+ / L− ke terminal 24 VDC (ferrule), PE ke terminal earth; cek polaritas dengan multimeter; kencangkan dengan torsi yang ditetapkan; "
                                    "terminal BAT dibiarkan kosong (operasi tanpa baterai)", "LGU"),
         ("8", "Energize", "Fuse 2 A unit dipasang di box; tegangan di terminal 24 VDC ± 10 % saat fan aktif; tidak ada indikasi fault", "LGU"),
@@ -173,7 +173,7 @@ def build():
         ("1", "Persiapan di workshop", "Konfigurasi ID, kanal, peran (serving CH untuk GLD-01/02) dan tujuan mesh (CH-02); uji fungsi", "LGU"),
         ("2", "Marking & cek lantai", "Titik di tengah antara GLD-01 dan GLD-02; deteksi utilitas di bawah lantai; ruang bebas di atas antena", "LGU + RU VI"),
         ("3", "Pasang tiang & bracket", "Tiang sendiri 2\" 1,5 m sesuai metode yang disetujui RU VI, tegak lurus, grounding; bracket CH + 2 U-bolt M10 ke tiang", "Pelaksana"),
-        ("4", "Kabel & gland", "Kabel armoured 2×2,5 mm² box → CH-01 (± 14 m) ditarik & diklem ke tiang; gland Ex d di sisi box dan gland di sisi CH", "Pelaksana"),
+        ("4", "Kabel & gland", "Kabel armoured 2×2,5 mm² box → CH-01 (± 14 m) ditarik & diklem ke tiang; gland Ex e di sisi box dan gland di sisi CH", "Pelaksana"),
         ("5", "Terminasi & energize", "+5 V / 0 V ke terminal CH; fuse 3 A CH-01 dipasang di box; tegangan 5 VDC ± 5 % saat transmit (trim PSU 5–6 V bila perlu)", "LGU"),
         ("6", "Uji link", "CH-01 bergabung ke mesh lewat CH-02; RSSI CH-01 → CH-02 dan GLD → CH-01 lebih baik dari −90 dBm; tidak ada paket hilang beruntun", "LGU"),
         ("7", "Penutupan", "Antena dikencangkan, cover rapat, label, foto as-built", "LGU + pelaksana"),
@@ -236,7 +236,7 @@ def build():
         ("Jarak outlet–box atau box–unit lebih jauh dari asumsi", "Kabel kurang", "Ukur di H1; kabel dibeli dengan cadangan 10 % + 1 roll cadangan"),
         ("Hujan", "Pekerjaan atap & kabel terhenti", "Dahulukan pekerjaan di bawah struktur WHB yang beratap"),
         ("Utilitas di bawah lantai", "Bor mengenai kabel/pipa", "Cek gambar & detektor sebelum bor (HP-1); geser titik bila perlu"),
-        ("Box Ex d terlambat dari pemasok", "Jadwal mundur", "Dipesan 7 Des 2026; pekerjaan tiang, bracket & Gateway tetap jalan"),
+        ("PSU di box Ex eb di luar lingkup sertifikat box", "Pemasangan BOX-01 di battery limit tertahan", "Ajukan deviasi + Justifikasi PSU rev 0.3 ke HSE/Reliability RU VI; minta sertifikat MAM yang berlaku ke pemasok"),
         ("RSSI hop CH-02→GW lemah", "Data hilang", "Uji link sebelum CH-02 dipasang permanen; tinggikan antena atau geser CH-02"),
         ("Panas/getaran dari WHB", "Sensor terganggu", "Titik GLD tetap di area bersuhu aman; temperature cut-off aktif"),
         ("Kerja ketinggian", "Jatuh", "Izin ketinggian, harness, pengawas; pasang panel surya di bawah lalu dinaikkan"),
@@ -245,7 +245,7 @@ def build():
     h(d, "Lampiran A — Checklist material per titik")
     table(d, ["Titik", "Material & perangkat"], [
         ("Outlet 220 VAC → box", "Kabel N2XRY 3×2,5 mm² armoured, klem cable tray, sambungan sesuai jenis outlet RU VI"),
-        ("Box Ex d (dekat GLD-01 & GLD-02)", "Box Ex d ± 350 × 300 × 230 mm berisi MCB C6, PSU MDR-60-24 & MDR-60-5, fuse terminal 2 A/2 A/3 A, terminal block; 4 cable gland Ex d M20, stopping plug, earth tag"),
+        ("Box Ex e (dekat GLD-01 & GLD-02)", "Box Ex e MAM MAMJB04 (Ex eb IIC, IP66) ± 350 × 300 × 230 mm berisi MCB C6, PSU MDR-60-24 & MDR-60-5, fuse terminal 2 A/2 A/3 A, terminal block; cable gland CABTEK M20 (ETL22ATEX0109X), stopping plug, earth tag"),
         ("GLD-01 / GLD-02", "Unit GLD, tiang 2\" 1 m (RU VI), pelat U-bolt SS304 + 2 U-bolt M10, 1 cable gland, kabel N2XRY 2×2,5 mm²"),
         ("CH-01", "Unit CH, tiang 2\" 1,5 m (RU VI), bracket CH + 2 U-bolt M10, 1 cable gland, kabel N2XRY 2×2,5 mm², grounding"),
         ("CH-02", "Unit CH, 1 panel surya + bracket (di bawah CH), tiang 2\" 6 m (RU VI), bracket CH"),

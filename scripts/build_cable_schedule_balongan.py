@@ -19,10 +19,10 @@ INK, ORG, PUR, CYA, GRN, BLU, GRY = "#262321", "#E07B00", "#7B4FD6", "#00838F", 
 
 ARM = "N2XRY 2×2,5 mm² 0,6/1 kV\n(armour kawat baja, FR)"
 ROWS = [  # tag, dari, ke, jenis, inti, tegangan, panjang, gland asal, gland tujuan, keterangan, warna
-    ("W-01", "Outlet 220 VAC\nterdekat (RU VI)", "BOX-01 · E1", "N2XRY 3×2,5 mm² 0,6/1 kV\n(armour kawat baja, FR)", "L / N / PE", "220 VAC", "≤ 40", "Sesuai outlet RU VI", "B.1 Ex d M20", "Cable tray existing; lokasi\nmenunggu survei ulang", INK),
-    ("W-03", "BOX-01 · E2", "GLD-01", ARM, "L+ / L− (armour → PE)", "24 VDC", "± 16", "B.1 Ex d M20", "B.1 Ex d M20", "Fuse 2 A di box; diklem ke struktur", ORG),
-    ("W-04", "BOX-01 · E3", "GLD-02", ARM, "L+ / L− (armour → PE)", "24 VDC", "± 16", "B.1 Ex d M20", "B.1 Ex d M20", "Fuse 2 A di box; drip loop", ORG),
-    ("W-05", "BOX-01 · E4", "CH-01", ARM, "+ / − (armour → PE)", "5 VDC", "± 14", "B.1 Ex d M20", "Adaptor M20 + CW M20*", "Fuse 3 A; naik ke tiang 1,5 m", PUR),
+    ("W-01", "Outlet 220 VAC\nterdekat (RU VI)", "BOX-01 · E1", "N2XRY 3×2,5 mm² 0,6/1 kV\n(armour kawat baja, FR)", "L / N / PE", "220 VAC", "≤ 40", "Sesuai outlet RU VI", "B.1 Ex e M20", "Cable tray existing; lokasi\nmenunggu survei ulang", INK),
+    ("W-03", "BOX-01 · E2", "GLD-01", ARM, "L+ / L− (armour → PE)", "24 VDC", "± 16", "B.1 Ex e M20", "B.1 Ex e M20", "Fuse 2 A di box; diklem ke struktur", ORG),
+    ("W-04", "BOX-01 · E3", "GLD-02", ARM, "L+ / L− (armour → PE)", "24 VDC", "± 16", "B.1 Ex e M20", "B.1 Ex e M20", "Fuse 2 A di box; drip loop", ORG),
+    ("W-05", "BOX-01 · E4", "CH-01", ARM, "+ / − (armour → PE)", "5 VDC", "± 14", "B.1 Ex e M20", "Adaptor M20 + CW M20*", "Fuse 3 A; naik ke tiang 1,5 m", PUR),
     ("W-06", "Adaptor 5 V\n(shelter, UPS)", "GW-01", "NYY 2×1,5 mm² tahan UV\n+ conduit fleksibel", "+ / −", "5 VDC", "± 22", "—", "Adaptor M20 + nylon M20*", "Tembusan dinding disegel", CYA),
     ("W-07", "Panel surya\nCH-02 (± 2,5 m)", "CH-02 (± 4,2 m)", "Kabel PV bawaan panel\n(min. 2×2,5 mm² UV)", "+ / −", "≤ 24 VDC", "± 2", "MC4 / bawaan", "Adaptor M20 + nylon M20*", "Diklem UV ke tiang", GRN),
     ("W-08", "Router", "PC server", "UTP Cat6", "4 pair", "—", "± 2", "RJ45", "RJ45", "Jaringan lokal, tanpa internet", BLU),
@@ -53,7 +53,7 @@ def build():
     ax.add_patch(Rectangle((0.012, 0.015), 0.976, 0.97, fc="none", ec=INK, lw=1.6))
     ax.add_patch(Rectangle((0.018, 0.021), 0.964, 0.958, fc="none", ec=INK, lw=0.5))
     ax.text(0.03, 0.955, "CABLE SCHEDULE — INSTALASI GLD RU VI BALONGAN", fontsize=14, fontweight="bold", va="top")
-    ax.text(0.03, 0.93, "Catu daya 220 VAC → box Ex d → 24/5 VDC, jalur data lokal, dan grounding · posisi titik 27 Nov 2026, desain catu daya rapat 30 Nov 2026", fontsize=8.5, color="#444", va="top")
+    ax.text(0.03, 0.93, "Catu daya 220 VAC → box Ex e → 24/5 VDC, jalur data lokal, dan grounding · posisi titik 27 Nov 2026, desain catu daya rapat 30 Nov 2026", fontsize=8.5, color="#444", va="top")
 
     # ---------------- diagram routing
     Y0 = 0.56
@@ -66,7 +66,7 @@ def build():
     ax.text(0.085, 0.605, "Lokasi outlet & box menunggu\nsurvei ulang RU VI", fontsize=6.2, ha="center", color="#555")
     # BOX-01
     ax.add_patch(FancyBboxPatch((0.255, 0.68), 0.075, 0.13, boxstyle="round,pad=0.002,rounding_size=0.008", fc="#E9ECF1", ec=INK, lw=1.4))
-    ax.text(0.2925, 0.795, "BOX-01 Ex d", ha="center", fontsize=7.6, fontweight="bold"); ax.text(0.2925, 0.78, "PSU 24 V + 5 V", ha="center", fontsize=6.2)
+    ax.text(0.2925, 0.795, "BOX-01 Ex e", ha="center", fontsize=7.6, fontweight="bold"); ax.text(0.2925, 0.78, "PSU 24 V + 5 V", ha="center", fontsize=6.2)
     for i, e in enumerate(["E1", "E2", "E3", "E4"]):
         ax.text(0.2925, 0.762 - i * 0.017, e, ha="center", fontsize=6.2, color="#555")
     block(ax, 0.47, 0.83, 0.07, 0.04, "GLD-01", "24 VDC · 1 m", "#FFF1E0")
@@ -127,7 +127,7 @@ def build():
         ax.plot([x_, x_], [ty, y], color="#C8CDD6", lw=0.5)
     ax.add_patch(Rectangle((tx, y), xs[-1] - tx, ty - y, fc="none", ec=INK, lw=1.0))
     ax.text(tx, y - 0.012, "* Adaptor ulir dalam M20×1,5 (bubut) + gland non-Ex untuk CH/GW: usulan, menunggu persetujuan. "
-            "Gland Ex d pada BOX-01 dan GLD. Semua panjang = estimasi dari peta, diverifikasi di lapangan (HP-1).",
+            "Gland Ex e pada BOX-01 dan GLD. Semua panjang = estimasi dari peta, diverifikasi di lapangan (HP-1).",
             fontsize=6.6, color="#444", va="top")
 
     # ---------------- ringkasan & warna inti & title block

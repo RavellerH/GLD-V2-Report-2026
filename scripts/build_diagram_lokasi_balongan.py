@@ -74,7 +74,7 @@ G1, G2, C1, BX = (18, 61), (70, 61), (44, 61), (44, 35)
 dev(*G1, 21, 12, "GLD-01", ["Sensor transmitter", "bawah pipeline WHB sisi kiri", "24 VDC · tiang 2\""], BLUE)
 dev(*G2, 21, 12, "GLD-02", ["Sensor transmitter", "bawah pipeline WHB sisi kanan", "24 VDC · tiang 2\""], BLUE)
 dev(*C1, 20, 12, "CH-01", ["Cluster Head", "bawah WHB (tertutup)", "daya eksternal 5 VDC"], BLUE)
-dev(*BX, 30, 12, "BOX Ex e (PSU)", ["Box explosion-proof 350 × 300 × 230 mm", "PSU 24 VDC + PSU 5 VDC (DIN rail)", "MCB 2P C6 + fuse per keluaran"], RED)
+dev(*BX, 30, 12, "BOX Ex d (PSU)", ["Box explosion-proof 350 × 300 × 230 mm", "PSU 24 VDC + PSU 5 VDC (DIN rail)", "MCB 2P C6 + fuse per keluaran"], RED)
 ax.text(25, 75.5, "Suhu terukur di titik sensor ± 45 °C (survey RU)\nGLD berjarak dari permukaan panas WHB",
         ha="center", va="center", fontsize=8.6, color=RED, style="italic")
 
@@ -126,8 +126,8 @@ for i, (c, ls, t) in enumerate(items):
     ax.text(x + 8.5, ly + 0.4, t, va="center", fontsize=9.3)
 notes = [
     "* RSSI dari laporan survey RU (batas sensitivitas −90 dBm). GLD-01 → CH-01 = −89 dBm (margin ± 1 dB): posisi/antena diverifikasi ulang saat commissioning. Jarak antar-hop berdasarkan peta, indikatif.",
-    "* CH-02 memakai panel surya + baterai litium: dievaluasi bersama RU (mitigasi ignition source / IS barrier bila diperlukan). CH-01 tanpa panel surya, dicatu 5 VDC dari box Ex e.",
-    "Box Ex e: cable entry dibuat pabrikan, cable gland Ex e; PSU Mean Well MDR-60-24 / MDR-60-5 (40 × 90 × 100 mm, UL Class I Div 2 Groups A–D T4). Lokasi akhir box & outlet menunggu survei ulang RU.",
+    "* CH-02 memakai panel surya + baterai litium: dievaluasi bersama RU (mitigasi ignition source / IS barrier bila diperlukan). CH-01 tanpa panel surya, dicatu 5 VDC dari box Ex d.",
+    "Box Ex d: cable entry dibuat pabrikan, cable gland Ex d; PSU Mean Well MDR-60-24 / MDR-60-5 (40 × 90 × 100 mm, UL Class I Div 2 Groups A–D T4). Lokasi akhir box & outlet menunggu survei ulang RU.",
     "Tiang/stanchion 2\" untuk GLD & CH: indikasi disediakan RU VI (rapat 30 Nov), menunggu konfirmasi tertulis. Area 22-E-102 tidak termasuk pilot (belum direkomendasikan, laporan survey RU bag. E.3).",
 ]
 for i, t in enumerate(notes):

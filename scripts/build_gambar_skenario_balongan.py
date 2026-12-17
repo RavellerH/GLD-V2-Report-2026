@@ -93,11 +93,11 @@ def s1():
     ax.plot([3.6, 5.6], [7.25, 7.25], color=INK, lw=3.4)
     ax.text(4.6, 9.4, "N2XRY 3×2,5 mm²\n(L, N, PE) armoured\nvia cable tray, ≤ 40 m", fontsize=7.4, ha="center")
     ax.plot([4.6, 4.6], [8.6, 7.5], color=GRY, lw=0.6)
-    # box Ex e
+    # box Ex d
     ax.add_patch(FancyBboxPatch((5.8, 2.2), 8.4, 8.6, boxstyle="round,pad=0.02,rounding_size=0.15", fc="#E9ECF1", ec=INK, lw=1.8))
-    ax.text(10.0, 10.35, "BOX Ex e (A.1) ± 350 × 300 × 230 mm", ha="center", fontsize=9, fontweight="bold")
+    ax.text(10.0, 10.35, "BOX Ex d (A.1) ± 350 × 300 × 230 mm", ha="center", fontsize=9, fontweight="bold")
     ax.add_patch(Rectangle((5.62, 7.12), 0.2, 0.26, fc="#B08D57", ec=INK, lw=0.6))
-    ax.text(5.7, 6.55, "gland\nEx e", fontsize=6.4, ha="center")
+    ax.text(5.7, 6.55, "gland\nEx d", fontsize=6.4, ha="center")
     block(ax, 6.5, 6.6, 1.6, 1.3, "MCB", "2P C6", fc="white", fs=8)
     ax.plot([5.82, 6.5], [7.25, 7.25], color=INK, lw=1.4)
     block(ax, 9.0, 7.9, 2.6, 1.6, "PSU 24 VDC", "MDR-60-24 · 2,5 A", fc="#FFF1E0", fs=8.4)
@@ -128,7 +128,7 @@ def s1():
     ax.text(14.0, 0.5, "Catatan: GLD tanpa baterai (terminal BAT kosong). CH-02 mandiri panel surya, tanpa kabel daya. "
                        "GW-01 dicatu adaptor 5 VDC di dalam shelter produksi DHC (lihat S-6).",
             fontsize=7.2, ha="center", color="#444444")
-    title(fig, "Gambar S-1.", "Diagram satu garis catu daya (PSU di dalam box Ex e)",
+    title(fig, "Gambar S-1.", "Diagram satu garis catu daya (PSU di dalam box Ex d)",
           note="Diagram skematik — lokasi box & outlet menunggu survei ulang RU VI; panjang kabel asumsi, diverifikasi di lapangan (HP-1).")
     return save(fig, "skenario_S1_satu_garis.png")
 
@@ -202,7 +202,7 @@ def s3():
     # kabel + drip loop
     ax.plot([163, 163, 300, 300, 260, 260, 820], [640, 520, 520, 300, 300, 40, 40], color=ORG, lw=2.6)
     ax.annotate("", (860, 40), (800, 40), arrowprops=dict(arrowstyle="-|>", color=ORG, lw=1.6))
-    ax.text(700, 80, "ke box Ex e (± 16 m)", fontsize=7.8, ha="center", color=ORG)
+    ax.text(700, 80, "ke box Ex d (± 16 m)", fontsize=7.8, ha="center", color=ORG)
     # grounding
     ax.plot([-120, -260, -260], [5, 5, -20], color=GRN, lw=1.4); earth(ax, -260, -20, 40)
     ax.text(-560, -215, "Grounding stanchion (F.3)\nNYA hijau-kuning 6 mm²", fontsize=7.4, color=GRN, ha="center")
@@ -212,7 +212,7 @@ def s3():
     call(ax, (32, 900), "Pelat U-bolt SS304\n250 × 250 × 5 (E.3)", (-880, 1060))
     call(ax, (-20, 745), "2 U-bolt 2\" M10 + mur", (-880, 780))
     call(ax, (266, 815), "Mesh sensor DI DEPAN (tutup depan\nbermesh), menghadap area pantau —\ntidak boleh tertutup", (420, 900))
-    call(ax, (163, 652), "Gland Ex e M20 (B.1) di bawah", (420, 640))
+    call(ax, (163, 652), "Gland Ex d M20 (B.1) di bawah", (420, 640))
     call(ax, (135, 1150), "Antena LoRa — tegak,\nbebas dari pelat logam", (420, 1250))
     call(ax, (300, 410), "Drip loop", (420, 410))
     dim(ax, (-120, 0), (-120, 1010), "1000", off=-80)
@@ -255,7 +255,7 @@ def s4():
     ax.add_patch(Rectangle((200, 1140), 30, 30, fc="#B08D57", ec=INK, lw=0.8))
     ax.plot([215, 215, 300, 300, 260, 260, 1150], [1140, 1020, 1020, 760, 760, 40, 40], color=PUR, lw=2.6)
     ax.annotate("", (1220, 40), (1130, 40), arrowprops=dict(arrowstyle="-|>", color=PUR, lw=1.6))
-    ax.text(820, 100, "kabel armoured 5 VDC ke box Ex e ± 14 m", fontsize=7.8, ha="center", color=PUR)
+    ax.text(820, 100, "kabel armoured 5 VDC ke box Ex d ± 14 m", fontsize=7.8, ha="center", color=PUR)
     ax.plot([-120, -330, -330], [5, 5, -20], color=GRN, lw=1.4); earth(ax, -330, -20, 40)
     ax.text(-560, -215, "Grounding stanchion (F.3)", fontsize=7.4, color=GRN, ha="center")
     call(ax, (160, 1750), "Antena LoRa tegak, tidak\nterhalang struktur di atasnya", (480, 2100))
@@ -367,8 +367,8 @@ def s6():
 def s7():
     fig, ax = new(10, 6.4); ax.set_xlim(0, 20); ax.set_ylim(0, 12.5)
     ax.add_patch(FancyBboxPatch((4.5, 3.2), 9, 7.4, boxstyle="round,pad=0.02,rounding_size=0.3", fc="#E9ECF1", ec=INK, lw=2))
-    ax.text(9.0, 10.0, "Box Ex e PSU (A.1) ± 350 × 300 × 230 mm", ha="center", fontsize=8.8, fontweight="bold")
-    ax.text(9.0, 9.4, "Ex eb (MAMJB04) · Al alloy · IP66 · entry M20 × 1,5 dari pemasok", ha="center", fontsize=7.8)
+    ax.text(9.0, 10.0, "Box Ex d PSU (A.1) ± 350 × 300 × 230 mm", ha="center", fontsize=8.8, fontweight="bold")
+    ax.text(9.0, 9.4, "Ex d IIC (MAM JB-B5) · Al alloy · IP66 · entry M20 × 1,5 dari pemasok", ha="center", fontsize=7.8)
     parts = [("MCB\n2P C6", 0.9, "white"), ("PSU 24 V\nMDR-60-24", 1.5, "#FFF1E0"), ("PSU 5 V\nMDR-60-5", 1.5, "#F1EBFF"),
              ("Fuse\n2A·2A·3A", 1.1, "white"), ("TB\nL/N/PE\n±24·±5", 1.3, "white")]
     x = 5.3
@@ -386,7 +386,7 @@ def s7():
             ax.plot([x + 0.35, x + 0.35], [2.6, 1.7], color=c, lw=2.4)
         ax.text(x + 0.35, 3.55, e, ha="center", fontsize=7.6, fontweight="bold")
         ax.text(x + 0.35, 1.1, t, ha="center", fontsize=6.8, va="center")
-    ax.text(9.2, 0.15, "E1–E4: cable gland Ex e M20 (B.1); entry tidak terpakai ditutup stopping plug Ex e (B.2). Jumlah entry final mengikuti unit pemasok.",
+    ax.text(9.2, 0.15, "E1–E4: cable gland Ex d M20 (B.1); entry tidak terpakai ditutup stopping plug Ex d (B.2). Jumlah entry final mengikuti unit pemasok.",
             ha="center", fontsize=7.2, color="#444444")
     earth(ax, 14.2, 4.5, 0.6); ax.plot([13.5, 14.2], [4.5, 4.5], color=GRN, lw=1.2)
     ax.text(14.9, 3.6, "Grounding box & FG PSU\n(F.3) ke titik ground RU VI", fontsize=7.4, color=GRN)
@@ -394,7 +394,7 @@ def s7():
             fontsize=7.4, va="top", color="#333333")
     ax.text(0.2, 9.4, "Pengkabelan:\nE1 → MCB (L, N), PE\nE2, E3 → fuse 2 A, +24/0 V\nE4 → fuse 3 A, +5/0 V\nArmour kabel dijepit\ndi cone gland → PE\nPSU 24 V cadangan\ndisimpan, tidak terpasang",
             fontsize=7.4, va="top", color="#333333")
-    title(fig, "Gambar S-7.", "Tata letak box Ex e (PSU) dan entry kabel",
+    title(fig, "Gambar S-7.", "Tata letak box Ex d (PSU) dan entry kabel",
           note="Ilustrasi teknis — susunan komponen & terminal final mengikuti unit dari pemasok box.")
     return save(fig, "skenario_S7_jb.png")
 

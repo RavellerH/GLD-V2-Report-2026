@@ -122,7 +122,7 @@ def build_layout(ax):
             ax.plot([x - ww, x + ww], [y - 0.7 - j * 0.22] * 2, color=GRN, lw=0.9)
     # balon & nama
     for n, (k, p, z, dx, dy) in enumerate((("GLD-01", g1, 1.0, -3.2, 2.4), ("GLD-02", g2, 1.0, 2.6, 1.2), ("CH-01", c1, 1.55, 2.6, 1.6),
-                                            ("CH-02", c2, 6.0, 2.4, 1.0), ("BOX-01 (Ex e, PSU)", (jb[0] - .8, jb[1] + .8), 1.3, -1.6, -2.8)), 1):
+                                            ("CH-02", c2, 6.0, 2.4, 1.0), ("BOX-01 (Ex d, PSU)", (jb[0] - .8, jb[1] + .8), 1.3, -1.6, -2.8)), 1):
         balloon(ax, (p[0], p[1], z), n, dx, dy)
         x, y = iso(p[0], p[1], z)
         ax.text(x + dx + (1.0 if dx > 0 else -1.0), y + dy, k, fontsize=6.8, fontweight="bold", ha="left" if dx > 0 else "right", va="center")
@@ -198,7 +198,7 @@ def sheet1(title_block):
     bg.text(0.03, 0.93, "Proposed cable routing (isometrik, tanpa skala) dari posisi titik 27 Nov 2026 · format mengikuti MoC 15769/RU IV",
             fontsize=8.5, color="#444", va="top")
     a = fig.add_axes([0.03, 0.43, 0.6, 0.48]); r1 = build_layout(a)
-    bg.text(0.035, 0.44, "DETAIL A — Klaster WHB (catu daya 24/5 VDC dari box Ex e BOX-01)", fontsize=8, fontweight="bold")
+    bg.text(0.035, 0.44, "DETAIL A — Klaster WHB (catu daya 24/5 VDC dari box Ex d BOX-01)", fontsize=8, fontweight="bold")
     b = fig.add_axes([0.66, 0.50, 0.31, 0.36]); r2 = build_gw(b)
     bg.text(0.665, 0.48, "DETAIL B — Gateway & shelter produksi DHC (skematik)", fontsize=8, fontweight="bold")
     bg.add_patch(Rectangle((0.655, 0.47), 0.32, 0.43, fc="none", ec=GRY, lw=0.6, ls="--"))
@@ -235,7 +235,7 @@ def sheet1(title_block):
     bg.text(x0, y - 0.012, f"Total N2XRY 2×2,5 mm² (W-03…W-05) ≈ {tot_arm} m (asumsi) → 2 roll × 50 m. W-01 N2XRY 3×2,5 mm²: asumsi ≤ 40 m → 1 roll 50 m. "
             "Grounding E-01…E-05: NYA 1×6 mm² hijau-kuning.", fontsize=6.8, va="top")
     notes = ["1. Jalur kabel merupakan proposed cable routing dari posisi titik pada peta (27 Nov 2026); diverifikasi saat survei (HP-1).",
-             "2. BOX-01 = box Ex e berisi PSU 24 VDC & 5 VDC (rapat 30 Nov 2026); entry M20 dari pemasok; gland Ex e M20 di BOX-01 dan GLD. Kabel daya N2XRY armoured.",
+             "2. BOX-01 = box Ex d berisi PSU 24 VDC & 5 VDC (rapat 30 Nov 2026); entry M20 dari pemasok; gland Ex d M20 di BOX-01 dan GLD. Kabel daya N2XRY armoured.",
              "3. Estimasi panjang = rute horizontal mengikuti grid struktur WHB + jalur vertikal + allowance 10 % (min. 2 m) untuk",
              "    terminasi, cable dressing dan toleransi instalasi; dipakai sebagai dasar BoQ.",
              "4. Kabel diklem pada struktur/lantai, atau memakai cable tray/conduit bila diminta RU VI; segregasi dari kabel proses.",
@@ -251,7 +251,7 @@ def sheet1(title_block):
     for i, (c, t, ls) in enumerate(items):
         bg.plot([lx, lx + 0.025], [ly - 0.02 - i * 0.02] * 2, color=c, lw=2.4, ls=ls)
         bg.text(lx + 0.03, ly - 0.02 - i * 0.02, t, fontsize=6.8, va="center")
-    bg.text(lx, ly - 0.13, "Balon: 1 GLD-01 · 2 GLD-02 · 3 CH-01 · 4 CH-02 · 5 BOX-01 (Ex e, PSU) · 6 GW-01", fontsize=6.6, va="center")
+    bg.text(lx, ly - 0.13, "Balon: 1 GLD-01 · 2 GLD-02 · 3 CH-01 · 4 CH-02 · 5 BOX-01 (Ex d, PSU) · 6 GW-01", fontsize=6.6, va="center")
     title_block(bg, "Layout Cable & Cable Schedule", "LGU/GLD/CS-BLG/2026-001 · Lembar 1/2")
     return fig
 
